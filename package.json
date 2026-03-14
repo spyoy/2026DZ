@@ -1,0 +1,40 @@
+{
+  "name": "reconciliation-app",
+  "version": "1.0.0",
+  "description": "Windows离线版对账分析记录软件",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "electron",
+    "reconciliation",
+    "finance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron-builder": "^24.13.3",
+    "electron": "^20.0.0"
+  },
+  "dependencies": {
+    "chart.js": "^4.5.1",
+    "node-schedule": "^2.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.reconciliation.app",
+    "productName": "对账分析记录软件",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "compression": "normal",
+    "asar": false,
+    "extends": null
+  }
+}
