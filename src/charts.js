@@ -706,5 +706,11 @@ function generateInsights(data) {
     console.log('Generating insights');
 }
 
+// 导出到全局对象
+if (typeof window !== 'undefined') {
+    window.charts = window.charts || {};
+    window.charts.updateCharts = updateCharts;
+}
+
 // 导出函数
-export { updateCharts };
+module.exports = { updateCharts };

@@ -1,7 +1,7 @@
 // 应用主逻辑
-import { getData, saveData } from './data.js';
-import { updateUI, initTheme } from './ui.js';
-import { updateCharts } from './charts.js';
+const { getData, saveData } = require('./data.js');
+const { updateUI, initTheme } = require('./ui.js');
+const { updateCharts } = require('./charts.js');
 
 // 全局数据
 let data = {
@@ -57,5 +57,13 @@ async function handleSaveData() {
     return await saveData(data);
 }
 
+// 导出到全局对象
+if (typeof window !== 'undefined') {
+    window.app = window.app || {};
+    window.app.init = init;
+    window.app.data = data;
+    window.app.handleSaveData = handleSaveData;
+}
+
 // 导出函数
-export { init, data, handleSaveData };
+module.exports = { init, data, handleSaveData };

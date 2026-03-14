@@ -387,5 +387,12 @@ function predictExpense(data) {
     return averageExpense * 30; // 预测一个月的支出
 }
 
+// 导出到全局对象
+if (typeof window !== 'undefined') {
+    window.ui = window.ui || {};
+    window.ui.initTheme = initTheme;
+    window.ui.updateUI = updateUI;
+}
+
 // 导出函数
-export { initTheme, updateUI };
+module.exports = { initTheme, updateUI };

@@ -37,7 +37,7 @@
 
 - Node.js 14+
 - npm 6+
-- Electron 20+
+- Electron 41+
 
 ## 项目结构
 

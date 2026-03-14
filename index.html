@@ -729,23 +729,24 @@
 
     <!-- 延迟加载Chart.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- 引入模块化JavaScript文件 -->
-    <script type="module">
-        import { init, data, handleSaveData } from './src/app.js';
-        import { initTheme, updateUI } from './src/ui.js';
-        import { updateCharts } from './src/charts.js';
-        
+    <!-- 引入JavaScript文件 -->
+    <script src="./src/data.js"></script>
+    <script src="./src/ui.js"></script>
+    <script src="./src/charts.js"></script>
+    <script src="./src/app.js"></script>
+    <script>
         // 暴露全局变量，供HTML中的事件处理函数使用
-        window.data = data;
-        window.handleSaveData = handleSaveData;
-        window.updateUI = updateUI;
-        window.updateCharts = updateCharts;
+        window.data = app.data;
+        window.handleSaveData = app.handleSaveData;
+        window.updateUI = ui.updateUI;
+        window.updateCharts = charts.updateCharts;
+        window.initTheme = ui.initTheme;
         
         // 初始化主题
-        initTheme();
+        window.initTheme();
         
         // 初始化应用
-        init();
+        app.init();
     </script>
     <script>
         // 全局函数，用于处理DOM事件
