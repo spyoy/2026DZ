@@ -1,0 +1,56 @@
+{
+  "records": [
+    {
+      "id": 1773339903188,
+      "date": "2026-03-05",
+      "shop": "1",
+      "category": "收入",
+      "amount": 3000,
+      "description": "店铺1收入"
+    },
+    {
+      "id": 1773339903189,
+      "date": "2026-03-08",
+      "shop": "1",
+      "category": "支出",
+      "amount": 800,
+      "description": "店铺1支出"
+    },
+    {
+      "id": 1773516043200.6133,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "收入",
+      "amount": 5550,
+      "description": ""
+    },
+    {
+      "id": 1773516043201.3325,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "支出",
+      "amount": 3250,
+      "description": ""
+    }
+  ],
+  "categories": [
+    "收入",
+    "支出"
+  ],
+  "shops": [
+    "1",
+    "默认店铺"
+  ],
+  "shopInvestments": {
+    "1": {
+      "initialInvestment": 700000,
+      "investors": [
+        {
+          "name": "都是",
+          "initialInvestment": 10000
+        }
+      ],
+      "dividendRecords": []
+    }
+  }
+}

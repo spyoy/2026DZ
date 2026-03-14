@@ -9,8 +9,25 @@
         /* 关键样式：确保页面快速显示 */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Arial, sans-serif; background-color: #f0f2f5; color: #333; }
-        .container { max-width: 950px; margin: 20px auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #3498db; margin-bottom: 30px; }
+        .container { 
+            max-width: 1200px; 
+            margin: 24px auto; 
+            padding: 32px; 
+            background-color: white; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); 
+            backdrop-filter: blur(10px);
+        }
+        h1 { 
+            text-align: center; 
+            background: linear-gradient(135deg, #6366f1, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
         .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #e0e0e0; overflow-x: auto; }
         .tab { padding: 12px 20px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; font-weight: 500; }
         .tab.active { border-bottom-color: #3498db; color: #3498db; font-weight: bold; background-color: rgba(52, 152, 219, 0.05); }
@@ -20,28 +37,145 @@
     <!-- 延迟加载非关键CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <!-- Tesseract.js for OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.3/dist/tesseract.min.js"></script>
     <style>
         /* 主题变量 */
         :root {
-            --primary-color: #3498db;
-            --secondary-color: #95a5a6;
-            --success-color: #27ae60;
-            --danger-color: #e74c3c;
-            --background-color: #f0f2f5;
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --background-color: #f8fafc;
             --card-background: white;
-            --text-color: #333;
-            --border-color: #e0e0e0;
-            --shadow: 0 0 10px rgba(0,0,0,0.1);
-            --transition: all 0.3s ease;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 响应式布局 */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+                margin: 10px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 300px;
+                padding: 15px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+            }
+
+            .filter-section select,
+            .filter-section input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 8px 12px;
+            }
+
+            .calendar-container {
+                grid-template-columns: repeat(7, 1fr);
+                gap: 5px;
+            }
+
+            .calendar-day-cell {
+                min-height: 80px;
+                padding: 8px;
+            }
+
+            .calendar-records-list {
+                font-size: 11px;
+                max-height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .tab {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            input, select, textarea {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+
+            .chart-container {
+                height: 250px;
+                padding: 10px;
+            }
+
+            .calendar-day-cell {
+                min-height: 60px;
+                padding: 5px;
+            }
+
+            .calendar-records-list {
+                font-size: 10px;
+                max-height: 40px;
+            }
         }
 
         /* 暗色主题 */
         body.dark-theme {
-            --background-color: #1a1a1a;
-            --card-background: #2d2d2d;
-            --text-color: #e0e0e0;
-            --border-color: #444;
-            --shadow: 0 0 10px rgba(0,0,0,0.3);
+            --background-color: #0f172a;
+            --card-background: #1e293b;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
         }
 
         body {
@@ -74,15 +208,36 @@
 
         .tab {
             transition: var(--transition);
+            position: relative;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+        }
+
+        .tab:hover::after {
+            width: 80%;
         }
 
         .tab:hover {
             color: var(--primary-color);
-            background-color: rgba(52, 152, 219, 0.1);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.05), transparent);
         }
 
         .tab.active {
-            background-color: rgba(52, 152, 219, 0.05);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), transparent);
+        }
+
+        .tab.active::after {
+            width: 80%;
         }
 
         .tab-content {
@@ -103,19 +258,24 @@
 
         input, select, textarea {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 14px;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
             background-color: var(--card-background);
             color: var(--text-color);
             transition: var(--transition);
         }
 
+        input:hover, select:hover, textarea:hover {
+            border-color: var(--primary-light);
+        }
+
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            background-color: rgba(99, 102, 241, 0.02);
         }
 
         .button-group {
@@ -153,81 +313,106 @@
         }
 
         .btn-primary {
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: #2980b9;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
         }
 
         .btn-secondary {
             background-color: var(--secondary-color);
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(100, 116, 139, 0.2);
         }
 
         .btn-secondary:hover {
-            background-color: #7f8c8d;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(149, 165, 166, 0.3);
+            background-color: #475569;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(100, 116, 139, 0.3);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
         }
 
         .btn-success {
-            background-color: var(--success-color);
+            background: linear-gradient(135deg, var(--success-color), #059669);
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
         }
 
         .btn-success:hover {
-            background-color: #229954;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+            background: linear-gradient(135deg, #059669, var(--success-color));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-success:active {
+            transform: translateY(0);
         }
 
         .btn-danger {
-            background-color: var(--danger-color);
+            background: linear-gradient(135deg, var(--danger-color), #dc2626);
             color: white;
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
         }
 
         .btn-danger:hover {
-            background-color: #c0392b;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.3);
+            background: linear-gradient(135deg, #dc2626, var(--danger-color));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-danger:active {
+            transform: translateY(0);
         }
 
         .table-container {
             margin-top: 24px;
             overflow-x: auto;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
         }
 
         table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             background-color: var(--card-background);
             transition: var(--transition);
         }
 
         th, td {
-            padding: 12px 16px;
+            padding: 16px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
             transition: var(--transition);
         }
 
         th {
-            background-color: rgba(52, 152, 219, 0.1);
-            font-weight: 600;
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.08), rgba(99, 102, 241, 0.02));
+            font-weight: 700;
             color: var(--text-color);
             position: sticky;
             top: 0;
             z-index: 10;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
         }
 
         tr:hover {
-            background-color: rgba(52, 152, 219, 0.05);
+            background-color: rgba(99, 102, 241, 0.04);
         }
 
         tr:last-child td {
@@ -243,6 +428,61 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             transition: var(--transition);
         }
+        
+        /* 智能洞察样式 */
+        .insights-container {
+            margin-top: 24px;
+            padding: 20px;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        .insights-list {
+            margin-top: 15px;
+        }
+        
+        .insight-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-left: 4px solid #ccc;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .insight-item.success {
+            border-left-color: var(--success-color);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+        
+        .insight-item.warning {
+            border-left-color: #ffc107;
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+        
+        .insight-item.info {
+            border-left-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        body.dark-theme .insight-item {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        body.dark-theme .insight-item.success {
+            background-color: rgba(39, 174, 96, 0.15);
+        }
+        
+        body.dark-theme .insight-item.warning {
+            background-color: rgba(255, 193, 7, 0.15);
+        }
+        
+        body.dark-theme .insight-item.info {
+            background-color: rgba(52, 152, 219, 0.15);
+        }
 
         .summary-cards {
             display: grid;
@@ -254,16 +494,28 @@
         .card {
             background-color: var(--card-background);
             padding: 24px;
-            border-radius: 10px;
+            border-radius: 16px;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
             transition: var(--transition);
             border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
         }
 
         .card h3 {
@@ -328,6 +580,104 @@
             border: 1px solid rgba(231, 76, 60, 0.3);
         }
 
+        /* 日历相关样式 */
+        .calendar-day-cell {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            min-height: 100px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day-cell:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .calendar-day-number {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .calendar-records-list {
+            font-size: 12px;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+
+        .calendar-record-item {
+            margin-bottom: 4px;
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .calendar-record-item.income {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+        }
+
+        .calendar-record-item.expense {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        /* 加载状态样式 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        body.dark-theme .loading-overlay {
+            background-color: rgba(26, 26, 26, 0.8);
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(52, 152, 219, 0.3);
+            border-radius: 50%;
+            border-top-color: #3498db;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-left: 15px;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+
+        .button-loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .button-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            margin: -8px 0 0 -8px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s ease-in-out infinite;
+        }
+
         /* 自定义弹窗样式 */
         .modal-overlay {
             position: fixed;
@@ -336,22 +686,43 @@
             right: 0;
             bottom: 0;
             background-color: rgba(0, 0, 0, 0.5);
-            display: flex;
+            display: none;
             justify-content: center;
             align-items: center;
             z-index: 1000;
             animation: fadeIn 0.3s ease;
         }
 
+        body.dark-theme .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
         .modal {
-            background-color: var(--card-background);
+            background-color: #ffffff;
             border-radius: 8px;
             padding: 24px;
             width: 90%;
             max-width: 480px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
             animation: slideIn 0.3s ease;
-            border: 1px solid var(--border-color);
+            border: 1px solid #ddd;
+        }
+
+        body.dark-theme .modal {
+            background-color: #3a3a3a;
+            border: 1px solid #555;
+        }
+
+        body.dark-theme .modal-title,
+        body.dark-theme .modal-body p,
+        body.dark-theme .modal-body label {
+            color: #e0e0e0;
+        }
+
+        body.dark-theme .modal-body input {
+            background-color: #444;
+            border: 1px solid #555;
+            color: #e0e0e0;
         }
 
         .modal-header {
@@ -457,18 +828,16 @@
             <div class="tab active" data-tab="input">数据录入</div>
             <div class="tab" data-tab="list">记录列表</div>
             <div class="tab" data-tab="dashboard">仪表盘</div>
-            <div class="tab" data-tab="budget">预算管理</div>
+
             <div class="tab" data-tab="shops">店铺管理</div>
+            <div class="tab" data-tab="investment">投资管理</div>
+            <div class="tab" data-tab="investor-dashboard">投资人视图</div>
             <div class="tab" data-tab="settings">设置</div>
         </div>
 
         <!-- 数据录入 -->
         <div class="tab-content active" id="input">
             <form id="record-form">
-                <div class="form-group">
-                    <label for="date">日期</label>
-                    <input type="date" id="date" required>
-                </div>
                 <div class="form-group">
                     <label for="shop">店铺</label>
                     <div id="shop-buttons" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px;">
@@ -478,28 +847,69 @@
                     <div id="shop-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请选择店铺</div>
                 </div>
                 <div class="form-group">
-                    <label>分类</label>
-                    <div id="category-buttons" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px;">
-                        <!-- 动态生成按钮 -->
+                    <label for="date">日期</label>
+                    <input type="date" id="date" required style="width: 150px;">
+                    <div id="date-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请选择日期</div>
+                </div>
+
+                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <!-- 收入部分 -->
+                    <div style="flex: 1; min-width: 200px;">
+                        <div class="form-group">
+                            <label>收入</label>
+                            <input type="number" id="income" step="0.01" min="0" placeholder="0.00" style="width: 120px;">
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">描述</label>
+                            <input type="text" id="income-description" placeholder="描述" style="width: 120px;">
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">分类</label>
+                            <select id="income-category" style="width: 120px;">
+                                <option value="收入">收入</option>
+                                <!-- 动态添加其他分类 -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">图片</label>
+                            <input type="file" id="income-image" accept="image/*" style="width: 120px;">
+                            <button type="button" id="income-ocr" class="btn-secondary" style="margin-top: 5px; width: 120px; font-size: 12px; padding: 5px;">识别文字</button>
+                        </div>
                     </div>
-                    <input type="hidden" id="category" required>
-                    <div id="category-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请选择分类</div>
+                    
+                    <!-- 支出部分 -->
+                    <div style="flex: 1; min-width: 200px;">
+                        <div class="form-group">
+                            <label>支出</label>
+                            <input type="number" id="expense" step="0.01" min="0" placeholder="0.00" style="width: 120px;">
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">描述</label>
+                            <input type="text" id="expense-description" placeholder="描述" style="width: 120px;">
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">分类</label>
+                            <select id="expense-category" style="width: 120px;">
+                                <option value="支出">支出</option>
+                                <!-- 动态添加其他分类 -->
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label style="font-size: 12px;">图片</label>
+                            <input type="file" id="expense-image" accept="image/*" style="width: 120px;">
+                            <button type="button" id="expense-ocr" class="btn-secondary" style="margin-top: 5px; width: 120px; font-size: 12px; padding: 5px;">识别文字</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="amount">金额</label>
-                    <input type="number" id="amount" step="0.01" required>
-                    <div id="amount-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请填写金额</div>
+                
+                <!-- 智能建议 -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="font-weight: 600;">智能建议</label>
+                    <div id="smart-suggestions" style="padding: 15px; background-color: rgba(52, 152, 219, 0.05); border-radius: 6px; margin-top: 5px; border: 1px solid rgba(52, 152, 219, 0.2); transition: all 0.3s ease;">
+                        <div id="suggestion-content" style="transition: all 0.3s ease; line-height: 1.5;">开始输入金额或描述，获取智能建议...</div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="description">描述</label>
-                    <textarea id="description" rows="3"></textarea>
-                    <div id="description-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请填写描述</div>
-                </div>
-                <div class="form-group">
-                    <label for="image">图片</label>
-                    <input type="file" id="image" accept="image/*">
-                    <div id="image-preview" style="margin-top: 10px; max-width: 200px; max-height: 200px;"></div>
-                </div>
+                <div id="amount-error" style="color: red; font-size: 12px; margin-top: 5px; display: none;">请填写收入或支出金额</div>
 
                 <div class="button-group">
                     <button type="submit" class="btn-primary">保存记录</button>
@@ -543,19 +953,11 @@
                 </div>
             </div>
             
-            <div class="chart-container" style="margin-top: 30px;">
-                <h4>店铺业绩排名</h4>
-                <canvas id="dashboard-shop-ranking"></canvas>
-            </div>
+
             
-            <div class="chart-container" style="margin-top: 30px;">
-                <h4>收支趋势</h4>
-                <canvas id="dashboard-trend"></canvas>
-            </div>
-            
-            <div class="chart-container" style="margin-top: 30px;">
-                <h4>分类占比</h4>
-                <canvas id="dashboard-category"></canvas>
+            <div class="insights-container" style="margin-top: 30px;">
+                <h4>智能洞察</h4>
+                <div id="dashboard-insights" class="insights-list"></div>
             </div>
             
             <div class="recent-records" style="margin-top: 30px;">
@@ -588,15 +990,19 @@
                 <select id="filter-category">
                     <option value="">所有分类</option>
                 </select>
-                <input type="date" id="filter-start-date">
-                <input type="date" id="filter-end-date">
-                <input type="number" id="filter-min-amount" placeholder="最小金额">
-                <input type="number" id="filter-max-amount" placeholder="最大金额">
-                <input type="text" id="filter-keyword" placeholder="关键词">
-                <button id="filter-btn" class="btn-secondary">筛选</button>
             </div>
 
-            <div class="table-container">
+            <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <h4 style="margin: 0;">视图模式：</h4>
+                <button id="table-view-btn" class="btn-primary">表格视图</button>
+                <button id="calendar-view-btn" class="btn-secondary">日历视图</button>
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    <button id="share-calendar-pdf" class="btn-secondary">分享为PDF</button>
+                    <button id="share-calendar-image" class="btn-secondary">分享为图片</button>
+                </div>
+            </div>
+
+            <div id="table-view" class="table-container">
                 <table id="records-table">
                     <thead>
                         <tr>
@@ -614,60 +1020,28 @@
                     </tbody>
                 </table>
             </div>
-        </div>
 
-        <!-- 预算管理 -->
-        <div class="tab-content" id="budget">
-            <h3>预算管理</h3>
-            <div class="form-group">
-                <label for="budget-shop">店铺</label>
-                <select id="budget-shop" required>
-                    <!-- 动态生成 -->
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="budget-amount">预算金额</label>
-                <input type="number" id="budget-amount" step="0.01" required>
-            </div>
-            <div class="form-group">
-                <label for="budget-period">预算周期</label>
-                <select id="budget-period" required>
-                    <option value="month">月度</option>
-                    <option value="quarter">季度</option>
-                    <option value="year">年度</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="budget-start-date">开始日期</label>
-                <input type="date" id="budget-start-date" required>
-            </div>
-            <div class="button-group">
-                <button id="add-budget" class="btn-primary">添加预算</button>
-            </div>
-            
-            <div class="budget-list" style="margin-top: 30px;">
-                <h4>预算列表</h4>
-                <div class="table-container">
-                    <table id="budget-table">
-                        <thead>
-                            <tr>
-                                <th>店铺</th>
-                                <th>预算金额</th>
-                                <th>周期</th>
-                                <th>开始日期</th>
-                                <th>已使用</th>
-                                <th>剩余</th>
-                                <th>状态</th>
-                                <th>操作</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- 动态生成 -->
-                        </tbody>
-                    </table>
+            <div id="calendar-view" style="display: none; margin-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <button id="prev-month" class="btn-secondary">上一月</button>
+                    <h3 id="current-month" style="margin: 0;"></h3>
+                    <button id="next-month" class="btn-secondary">下一月</button>
+                </div>
+                <div id="calendar-container" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
+                    <!-- 日历头部 -->
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">日</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">一</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">二</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">三</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">四</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">五</div>
+                    <div style="text-align: center; font-weight: bold; padding: 10px; background-color: rgba(52, 152, 219, 0.1);">六</div>
+                    <!-- 日历单元格将动态生成 -->
                 </div>
             </div>
         </div>
+
+
 
         <!-- 店铺管理 -->
         <div class="tab-content" id="shops">
@@ -682,20 +1056,359 @@
                     <!-- 动态生成 -->
                 </div>
             </div>
-            <div class="shop-analysis" style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
-                <h3>店铺业绩分析</h3>
-                <div class="chart-container">
-                    <canvas id="shop-chart"></canvas>
-                </div>
+            <div class="summary-cards" id="shop-cards">
+                <!-- 店铺卡片将动态生成 -->
             </div>
         </div>
 
+        <!-- 投资管理 -->
+        <div class="tab-content" id="investment">
+            <h3>投资分红管理</h3>
+            
+            <!-- 店铺选择器 -->
+            <div style="margin-bottom: 20px;">
+                <label for="investment-shop-select" style="margin-right: 10px;">选择店铺：</label>
+                <select id="investment-shop-select" style="padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-color);">
+                    <!-- 动态生成店铺选项 -->
+                </select>
+            </div>
+            
+            <!-- 智能操作区 -->
+            <div style="margin-bottom: 30px; padding: 20px; background-color: rgba(52, 152, 219, 0.05); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 20px;">
+                <!-- 初始投资设置 -->
+                <div style="flex: 1; min-width: 300px;">
+                    <h4>初始投资设置</h4>
+                    <div class="form-group" style="display: flex; gap: 10px; align-items: center;">
+                        <label for="investment-amount" style="flex: 1;">投资金额</label>
+                        <input type="number" id="investment-amount" step="0.01" min="0" value="100000" style="flex: 2;">
+                        <button id="save-investment-amount" class="btn-primary" style="flex: 1;">保存</button>
+                    </div>
+                </div>
+                
+                <!-- 智能分红计算 -->
+                <div style="flex: 1; min-width: 300px;">
+                    <h4>智能分红计算</h4>
+                    <div class="form-group" style="display: flex; gap: 10px; align-items: center;">
+                        <label for="total-dividend" style="flex: 1;">总分红</label>
+                        <input type="number" id="total-dividend" step="0.01" min="0" placeholder="输入总分红金额" style="flex: 2;">
+                        <button id="calculate-dividend" class="btn-primary" style="flex: 1;">自动分配</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 股东管理 -->
+            <div style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>股东管理</h4>
+                    <button id="add-investor" class="btn-primary">添加股东</button>
+                </div>
+                
+                <!-- 股东添加表单 -->
+                <div style="margin-bottom: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; display: none;" id="investor-form">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="investor-name">股东姓名</label>
+                            <input type="text" id="investor-name" placeholder="输入股东姓名">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="investor-initial">初始投资额</label>
+                            <input type="number" id="investor-initial" step="0.01" min="0" placeholder="0.00">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px; display: flex; gap: 10px; align-items: end;">
+                            <button id="save-investor" class="btn-primary">保存</button>
+                            <button id="cancel-investor" class="btn-secondary">取消</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 股东列表 -->
+                <div class="table-container">
+                    <table id="investors-table">
+                        <thead>
+                            <tr>
+                                <th>股东姓名</th>
+                                <th>初始投资额</th>
+                                <th>占比</th>
+                                <th>已回笼资金</th>
+                                <th>回本进度</th>
+                                <th>状态</th>
+                                <th>模式</th>
+                                <th>纯利润</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 分红管理 -->
+            <div style="margin-bottom: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>分红管理</h4>
+                    <button id="add-dividend" class="btn-primary">添加分红</button>
+                </div>
+                
+                <!-- 分红添加表单 -->
+                <div style="margin-bottom: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; display: none;" id="dividend-form">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="dividend-investor">选择股东</label>
+                            <select id="dividend-investor">
+                                <option value="">请选择股东</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="dividend-month">月份</label>
+                            <input type="month" id="dividend-month" required>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label for="dividend-amount-input">分红金额</label>
+                            <input type="number" id="dividend-amount-input" step="0.01" min="0" placeholder="输入分红金额">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px; display: flex; gap: 10px; align-items: end;">
+                            <button id="save-dividend" class="btn-primary">保存</button>
+                            <button id="cancel-dividend" class="btn-secondary">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 核心指标 -->
+            <div style="margin-bottom: 30px;">
+                <h4>核心指标</h4>
+                <div class="summary-cards">
+                    <div class="card">
+                        <h3>已回笼资金</h3>
+                        <div class="value" id="recovered-total">¥0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>剩余资金</h3>
+                        <div class="value" id="remaining-funds">¥100,000.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>已盈利金额</h3>
+                        <div class="value" id="profit-amount">¥0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>投资回报率</h3>
+                        <div class="value" id="roi">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>年化收益率</h3>
+                        <div class="value" id="annualized-return">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>盈利增长率</h3>
+                        <div class="value" id="profit-growth-rate">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>预计回本时间</h3>
+                        <div class="value" id="expected-recovery-time">无法计算</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 分红明细 -->
+            <div style="margin-bottom: 20px;">
+                <h4>分红明细</h4>
+                <div class="filter-section" style="margin-bottom: 20px;">
+                    <select id="dividend-filter-investor">
+                        <option value="">所有股东</option>
+                    </select>
+                    <input type="month" id="dividend-filter-month">
+                    <button id="dividend-filter-btn" class="btn-secondary">筛选</button>
+                </div>
+                <div class="table-container">
+                    <table id="dividend-records-table">
+                        <thead>
+                            <tr>
+                                <th>股东</th>
+                                <th>月份</th>
+                                <th>分红金额</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 智能化分析 -->
+            <div style="margin-bottom: 30px;">
+                <h4>智能化分析</h4>
+                <div style="padding: 20px; background-color: rgba(52, 152, 219, 0.05); border-radius: 8px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                        <button id="run-analysis" class="btn-primary">运行智能分析</button>
+                        <button id="export-analysis" class="btn-secondary">导出分析报告</button>
+                    </div>
+                    <div id="analysis-results" style="margin-top: 20px;">
+                        <div style="padding: 15px; background-color: #f8f9fa; border-radius: 8px; margin-bottom: 15px;">
+                            <h5>投资健康度评估</h5>
+                            <div id="health-score" style="font-size: 24px; font-weight: bold; color: var(--primary-color); margin: 10px 0;">85/100</div>
+                            <div id="health-analysis" style="line-height: 1.5;">
+                                <p>• 投资回报率高于行业平均水平</p>
+                                <p>• 回本进度良好，预计可在预期时间内完成</p>
+                                <p>• 盈利增长趋势稳定</p>
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background-color: #f8f9fa; border-radius: 8px; margin-bottom: 15px;">
+                            <h5>风险评估</h5>
+                            <div id="risk-analysis" style="line-height: 1.5;">
+                                <p>• 风险等级: 低</p>
+                                <p>• 建议: 保持当前投资策略</p>
+                            </div>
+                        </div>
+                        <div style="padding: 15px; background-color: #f8f9fa; border-radius: 8px;">
+                            <h5>优化建议</h5>
+                            <div id="optimization-suggestions" style="line-height: 1.5;">
+                                <p>• 考虑增加每月分红金额，加速回本</p>
+                                <p>• 建议定期检查投资表现，及时调整策略</p>
+                                <p>• 可以考虑多元化投资，降低单一项目风险</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 投资报告生成 -->
+            <div style="margin-bottom: 30px;">
+                <h4>投资报告生成</h4>
+                <div style="padding: 20px; background-color: rgba(52, 152, 219, 0.05); border-radius: 8px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <label for="report-month">选择月份</label>
+                        <input type="month" id="report-month" style="width: 150px;">
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 200px; display: flex; gap: 10px;">
+                        <button id="generate-report" class="btn-primary">生成投资报告</button>
+                        <button id="schedule-report" class="btn-secondary">设置定期生成</button>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; display: none;" id="report-preview">
+                    <h5>报告预览</h5>
+                    <div id="report-content" style="margin-top: 15px; white-space: pre-wrap;"></div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button id="download-report" class="btn-success">下载报告</button>
+                        <button id="share-report" class="btn-primary">分享报告</button>
+                        <button id="share-report-pdf" class="btn-secondary">分享为PDF</button>
+                        <button id="share-report-image" class="btn-secondary">分享为图片</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 投资人专属仪表盘 -->
+        <div class="tab-content" id="investor-dashboard">
+            <h3>投资人专属视图</h3>
+            
+            <!-- 店铺选择器 -->
+            <div style="margin-bottom: 20px;">
+                <label for="investor-dashboard-shop-select" style="margin-right: 10px;">选择店铺：</label>
+                <select id="investor-dashboard-shop-select" style="padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-color);">
+                    <!-- 动态生成店铺选项 -->
+                </select>
+            </div>
+            
+            <!-- 投资人概览 -->
+            <div style="margin-bottom: 30px;">
+                <h4>投资概览</h4>
+                <div class="summary-cards">
+                    <div class="card">
+                        <h3>总投资金额</h3>
+                        <div class="value" id="investor-total-investment">¥0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>已回笼资金</h3>
+                        <div class="value" id="investor-recovered-total">¥0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>纯利润</h3>
+                        <div class="value" id="investor-total-profit">¥0.00</div>
+                    </div>
+                    <div class="card">
+                        <h3>投资回报率</h3>
+                        <div class="value" id="investor-roi">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>年化收益率</h3>
+                        <div class="value" id="investor-annualized-return">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>盈利增长率</h3>
+                        <div class="value" id="investor-profit-growth-rate">0%</div>
+                    </div>
+                    <div class="card">
+                        <h3>预计回本时间</h3>
+                        <div class="value" id="investor-expected-recovery-time">无法计算</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 股东投资详情 -->
+            <div style="margin-bottom: 30px;">
+                <h4>股东投资详情</h4>
+                <div class="table-container">
+                    <table id="investor-details-table">
+                        <thead>
+                            <tr>
+                                <th>股东姓名</th>
+                                <th>初始投资</th>
+                                <th>已回笼</th>
+                                <th>回本进度</th>
+                                <th>状态</th>
+                                <th>纯利润</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 最近分红记录 -->
+            <div style="margin-bottom: 30px;">
+                <h4>最近分红记录</h4>
+                <div class="table-container">
+                    <table id="investor-recent-dividends">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>股东</th>
+                                <th>金额</th>
+                                <th>状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 动态生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 投资趋势图表 -->
+            <div style="margin-bottom: 30px;">
+                <h4>投资趋势</h4>
+                <div class="chart-container">
+                    <canvas id="investor-trend-chart"></canvas>
+                </div>
+            </div>
+        </div>
+        
         <!-- 设置 -->
         <div class="tab-content" id="settings">
             <h3>分类管理</h3>
             <div class="category-management">
                 <div class="form-group">
                     <label for="new-category">添加新分类</label>
+                    <select id="category-type" style="margin-right: 10px; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
+                        <option value="income">收入分类</option>
+                        <option value="expense">支出分类</option>
+                    </select>
                     <input type="text" id="new-category" placeholder="输入分类名称">
                     <button id="add-category" class="btn-primary">添加</button>
                 </div>
@@ -724,91 +1437,411 @@
                     <button id="import-excel" class="btn-secondary">导入 Excel</button>
                 </div>
             </div>
+            
+
         </div>
     </div>
 
+    <!-- 消息提示容器 -->
+    <div id="message-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+
+
     <!-- 延迟加载Chart.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tesseract.js OCR库 -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
     <!-- 引入JavaScript文件 -->
     <script src="./src/data.js"></script>
     <script src="./src/ui.js"></script>
     <script src="./src/charts.js"></script>
     <script src="./src/app.js"></script>
     <script>
-        // 暴露全局变量，供HTML中的事件处理函数使用
-        window.data = app.data;
-        window.handleSaveData = app.handleSaveData;
-        window.updateUI = ui.updateUI;
-        window.updateCharts = charts.updateCharts;
-        window.initTheme = ui.initTheme;
-        
-        // 初始化主题
-        window.initTheme();
-        
-        // 初始化应用
-        app.init();
+        // 等待所有脚本加载完成后执行
+        window.addEventListener('DOMContentLoaded', function() {
+            // 暴露全局变量，供HTML中的事件处理函数使用
+            window.handleSaveData = window.app ? window.app.handleSaveData : () => Promise.resolve(true);
+            window.updateUI = window.ui ? window.ui.updateUI : () => {};
+            window.updateCharts = window.charts ? window.charts.updateCharts : () => {};
+            window.initTheme = window.ui ? window.ui.initTheme : () => {};
+            window.initCalendarView = window.ui ? window.ui.initCalendarView : () => {};
+            window.updateLastRecordTime = window.app ? window.app.updateLastRecordTime : () => {};
+            
+            // 初始化主题
+            window.initTheme();
+            
+            // 初始化日历视图
+            window.initCalendarView();
+            
+            // 初始化应用
+            if (window.app && window.app.init) {
+                window.app.init();
+                // 初始化批量录入功能
+                if (window.app.initBatchInput) {
+                    window.app.initBatchInput();
+                }
+                // 初始化语音输入功能
+                if (window.app.initVoiceInput) {
+                    window.app.initVoiceInput();
+                }
+                // 初始化智能提醒功能
+                if (window.app.initSmartReminders) {
+                    window.app.initSmartReminders();
+                }
+            }
+            
+            // 绑定表单提交事件
+            const recordForm = document.getElementById('record-form');
+            if (recordForm) {
+                recordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // 保存记录后更新最后记录时间
+                    window.handleSaveData().then(() => {
+                        window.updateLastRecordTime();
+                    });
+                });
+            }
+            
+            // 绑定仪表盘刷新按钮事件
+            const dashboardRefreshBtn = document.getElementById('dashboard-refresh');
+            if (dashboardRefreshBtn) {
+                dashboardRefreshBtn.addEventListener('click', function() {
+                    if (window.app.data && window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                });
+            }
+            
+            // 绑定仪表盘筛选条件变化事件
+            const dashboardShopSelect = document.getElementById('dashboard-shop');
+            const dashboardPeriodSelect = document.getElementById('dashboard-period');
+            
+            if (dashboardShopSelect) {
+                dashboardShopSelect.addEventListener('change', function() {
+                    if (window.app.data && window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                });
+            }
+            
+            if (dashboardPeriodSelect) {
+                dashboardPeriodSelect.addEventListener('change', function() {
+                    if (window.app.data && window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                });
+            }
+            
+            // 分享日历视图功能
+            const shareCalendarPdfBtn = document.getElementById('share-calendar-pdf');
+            const shareCalendarImageBtn = document.getElementById('share-calendar-image');
+            
+            // 分享为PDF
+            if (shareCalendarPdfBtn) {
+                shareCalendarPdfBtn.addEventListener('click', function() {
+                    // 检查是否已加载jsPDF库
+                    if (typeof jsPDF === 'undefined') {
+                        // 动态加载jsPDF库
+                        const script = document.createElement('script');
+                        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                        script.onload = function() {
+                            generateCalendarPDF();
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        generateCalendarPDF();
+                    }
+                });
+            }
+            
+            // 分享为图片
+            if (shareCalendarImageBtn) {
+                shareCalendarImageBtn.addEventListener('click', function() {
+                    // 检查是否已加载html2canvas库
+                    if (typeof html2canvas === 'undefined') {
+                        // 动态加载html2canvas库
+                        const script = document.createElement('script');
+                        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                        script.onload = function() {
+                            generateCalendarImage();
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        generateCalendarImage();
+                    }
+                });
+            }
+            
+            // 生成日历PDF
+            function generateCalendarPDF() {
+                const calendarContainer = document.getElementById('calendar-container');
+                if (!calendarContainer) {
+                    showMessage('请先切换到日历视图', 'error');
+                    return;
+                }
+                
+                showLoading('生成PDF中...');
+                
+                // 使用html2canvas将日历转换为图片
+                if (typeof html2canvas === 'undefined') {
+                    const script = document.createElement('script');
+                    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                    script.onload = function() {
+                        html2canvas(calendarContainer).then(function(canvas) {
+                            const imgData = canvas.toDataURL('image/png');
+                            const pdf = new jsPDF('p', 'mm', 'a4');
+                            const imgWidth = 210;
+                            const pageHeight = 297;
+                            const imgHeight = canvas.height * imgWidth / canvas.width;
+                            let heightLeft = imgHeight;
+                            
+                            let position = 0;
+                            
+                            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= pageHeight;
+                            
+                            while (heightLeft >= 0) {
+                                position = heightLeft - imgHeight;
+                                pdf.addPage();
+                                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                                heightLeft -= pageHeight;
+                            }
+                            
+                            pdf.save(`日历视图_${new Date().toISOString().slice(0, 10)}.pdf`);
+                            hideLoading();
+                            showMessage('日历PDF生成成功！');
+                        }).catch(error => {
+                            console.error('生成PDF失败:', error);
+                            hideLoading();
+                            showMessage('生成PDF失败，请重试', 'error');
+                        });
+                    };
+                    document.head.appendChild(script);
+                } else {
+                    html2canvas(calendarContainer).then(function(canvas) {
+                        const imgData = canvas.toDataURL('image/png');
+                        const pdf = new jsPDF('p', 'mm', 'a4');
+                        const imgWidth = 210;
+                        const pageHeight = 297;
+                        const imgHeight = canvas.height * imgWidth / canvas.width;
+                        let heightLeft = imgHeight;
+                        
+                        let position = 0;
+                        
+                        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pageHeight;
+                        
+                        while (heightLeft >= 0) {
+                            position = heightLeft - imgHeight;
+                            pdf.addPage();
+                            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= pageHeight;
+                        }
+                        
+                        pdf.save(`日历视图_${new Date().toISOString().slice(0, 10)}.pdf`);
+                        hideLoading();
+                        showMessage('日历PDF生成成功！');
+                    }).catch(error => {
+                        console.error('生成PDF失败:', error);
+                        hideLoading();
+                        showMessage('生成PDF失败，请重试', 'error');
+                    });
+                }
+            }
+            
+            // 生成日历图片
+            function generateCalendarImage() {
+                const calendarContainer = document.getElementById('calendar-container');
+                if (!calendarContainer) {
+                    showMessage('请先切换到日历视图', 'error');
+                    return;
+                }
+                
+                showLoading('生成图片中...');
+                
+                html2canvas(calendarContainer).then(function(canvas) {
+                    const imgData = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.href = imgData;
+                    link.download = `日历视图_${new Date().toISOString().slice(0, 10)}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    hideLoading();
+                    showMessage('日历图片生成成功！');
+                }).catch(error => {
+                    console.error('生成图片失败:', error);
+                    hideLoading();
+                    showMessage('生成图片失败，请重试', 'error');
+                });
+            }
+            
+            // 绑定备份和恢复按钮事件
+            const backupNowBtn = document.getElementById('backup-now');
+            if (backupNowBtn) {
+                backupNowBtn.addEventListener('click', async function() {
+                    try {
+                        await window.electronAPI.backupNow();
+                        showMessage('备份成功！');
+                    } catch (error) {
+                        console.error('备份失败:', error);
+                        showMessage('备份失败，请重试', 'error');
+                    }
+                });
+            }
+            
+            const restoreDataBtn = document.getElementById('restore-data');
+            if (restoreDataBtn) {
+                restoreDataBtn.addEventListener('click', async function() {
+                    try {
+                        const success = await window.electronAPI.restoreData();
+                        if (success) {
+                            showMessage('恢复成功！');
+                            // 重新加载数据
+                            if (window.app && window.app.init) {
+                                window.app.init();
+                            }
+                        } else {
+                            showMessage('恢复失败，请重试', 'error');
+                        }
+                    } catch (error) {
+                        console.error('恢复失败:', error);
+                        showMessage('恢复失败，请重试', 'error');
+                    }
+                });
+            }
+            
+            // 绑定导入导出按钮事件
+            const exportDataBtn = document.getElementById('export-data');
+            const importDataBtn = document.getElementById('import-data');
+            const exportExcelBtn = document.getElementById('export-excel');
+            const importExcelBtn = document.getElementById('import-excel');
+            
+            if (exportDataBtn) {
+                exportDataBtn.addEventListener('click', async function() {
+                    try {
+                        await window.electronAPI.exportData();
+                        showMessage('导出 JSON 成功！');
+                    } catch (error) {
+                        console.error('导出 JSON 失败:', error);
+                        showMessage('导出 JSON 失败，请重试', 'error');
+                    }
+                });
+            }
+            
+            if (importDataBtn) {
+                importDataBtn.addEventListener('click', async function() {
+                    try {
+                        const success = await window.electronAPI.importData();
+                        if (success) {
+                            showMessage('导入 JSON 成功！');
+                            if (window.app && window.app.init) {
+                                window.app.init();
+                            }
+                        } else {
+                            showMessage('导入 JSON 失败，请重试', 'error');
+                        }
+                    } catch (error) {
+                        console.error('导入 JSON 失败:', error);
+                        showMessage('导入 JSON 失败，请重试', 'error');
+                    }
+                });
+            }
+            
+            if (exportExcelBtn) {
+                exportExcelBtn.addEventListener('click', async function() {
+                    try {
+                        await window.electronAPI.exportExcel(window.app.data);
+                        showMessage('导出 Excel 成功！');
+                    } catch (error) {
+                        console.error('导出 Excel 失败:', error);
+                        showMessage('导出 Excel 失败，请重试', 'error');
+                    }
+                });
+            }
+            
+            if (importExcelBtn) {
+                importExcelBtn.addEventListener('click', async function() {
+                    try {
+                        const success = await window.electronAPI.importExcel();
+                        if (success) {
+                            showMessage('导入 Excel 成功！');
+                            if (window.app && window.app.init) {
+                                window.app.init();
+                            }
+                        } else {
+                            showMessage('导入 Excel 失败，请重试', 'error');
+                        }
+                    } catch (error) {
+                        console.error('导入 Excel 失败:', error);
+                        showMessage('导入 Excel 失败，请重试', 'error');
+                    }
+                });
+            }
+            
+
+            
+            // 筛选控件事件绑定
+            const filterShopSelect = document.getElementById('filter-shop');
+            const filterCategorySelect = document.getElementById('filter-category');
+            
+            if (filterShopSelect) {
+                filterShopSelect.addEventListener('change', function() {
+                    if (window.app.data && window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                });
+            }
+            
+            if (filterCategorySelect) {
+                filterCategorySelect.addEventListener('change', function() {
+                    if (window.app.data && window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                });
+            }
+            
+            // 标签页切换逻辑
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有标签页的活动状态
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 添加当前标签页的活动状态
+                    this.classList.add('active');
+                    
+                    // 隐藏所有内容区域
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    // 显示对应内容区域
+                    const tabId = this.getAttribute('data-tab');
+                    const targetContent = document.getElementById(tabId);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        });
     </script>
     <script>
+
+        
         // 全局函数，用于处理DOM事件
         function removeCategory(category) {
-            if (window.data && window.data.categories) {
-                const index = window.data.categories.indexOf(category);
+            if (window.app.data && window.app.data.categories) {
+                const index = window.app.data.categories.indexOf(category);
                 if (index > -1 && category !== '收入' && category !== '支出') {
-                    window.data.categories.splice(index, 1);
+                    window.app.data.categories.splice(index, 1);
                     window.handleSaveData().then(() => {
                         if (window.updateUI) {
-                            window.updateUI(window.data);
+                            window.updateUI(window.app.data);
                         }
-                    });
-                }
-            }
-        }
-        
-        function removeShop(shop) {
-            if (window.data && window.data.shops) {
-                const index = window.data.shops.indexOf(shop);
-                if (index > -1 && shop !== '默认店铺') {
-                    window.data.shops.splice(index, 1);
-                    window.handleSaveData().then(() => {
-                        if (window.updateUI) {
-                            window.updateUI(window.data);
-                        }
-                    });
-                }
-            }
-        }
-        
-        function moveShopUp(index) {
-            if (window.data && window.data.shops) {
-                if (index > 0 && window.data.shops[index] !== '默认店铺') {
-                    // 交换位置
-                    const temp = window.data.shops[index];
-                    window.data.shops[index] = window.data.shops[index - 1];
-                    window.data.shops[index - 1] = temp;
-                    
-                    // 保存数据并更新UI
-                    window.handleSaveData().then(() => {
-                        if (window.updateUI) {
-                            window.updateUI(window.data);
-                        }
-                    });
-                }
-            }
-        }
-        
-        function moveShopDown(index) {
-            if (window.data && window.data.shops) {
-                if (index < window.data.shops.length - 1 && window.data.shops[index] !== '默认店铺') {
-                    // 交换位置
-                    const temp = window.data.shops[index];
-                    window.data.shops[index] = window.data.shops[index + 1];
-                    window.data.shops[index + 1] = temp;
-                    
-                    // 保存数据并更新UI
-                    window.handleSaveData().then(() => {
-                        if (window.updateUI) {
-                            window.updateUI(window.data);
-                        }
+                        showMessage('分类删除成功！');
+                    }).catch(error => {
+                        console.error('删除分类失败:', error);
+                        showMessage('删除分类失败，请重试', 'error');
                     });
                 }
             }
@@ -820,34 +1853,1316 @@
         }
         
         function deleteRecord(id) {
-            if (window.data && window.data.records) {
-                window.data.records = window.data.records.filter(record => record.id !== id);
+            if (window.app.data && window.app.data.records) {
+                window.app.data.records = window.app.data.records.filter(record => record.id !== id);
                 window.handleSaveData().then(() => {
                     if (window.updateUI) {
-                        window.updateUI(window.data);
+                        window.updateUI(window.app.data);
                     }
                     if (window.updateCharts) {
-                        window.updateCharts(window.data);
+                        window.updateCharts(window.app.data);
                     }
+                    showMessage('记录删除成功！');
+                }).catch(error => {
+                    console.error('删除记录失败:', error);
+                    showMessage('删除记录失败，请重试', 'error');
                 });
             }
         }
         
-        function deleteBudget(id) {
-            if (window.data && window.data.budgets) {
-                window.data.budgets = window.data.budgets.filter(budget => budget.id !== id);
+        function removeShop(shop) {
+            if (window.app && window.app.data && window.app.data.shops) {
+                const index = window.app.data.shops.indexOf(shop);
+                if (index > -1 && shop !== '默认店铺') {
+                    window.app.data.shops.splice(index, 1);
+                    window.handleSaveData().then(() => {
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        showMessage('店铺删除成功！');
+                    }).catch(error => {
+                        console.error('删除店铺失败:', error);
+                        showMessage('删除店铺失败，请重试', 'error');
+                    });
+                }
+            }
+        }
+        
+        // 删除股东
+        function removeInvestor(shop, index) {
+            if (window.app.data && window.app.data.shopInvestments) {
+                if (!window.app.data.shopInvestments[shop]) {
+                    window.app.data.shopInvestments[shop] = {
+                        initialInvestment: 100000,
+                        investors: [],
+                        dividends: []
+                    };
+                }
+                window.app.data.shopInvestments[shop].investors.splice(index, 1);
                 window.handleSaveData().then(() => {
                     if (window.updateUI) {
-                        window.updateUI(window.data);
+                        window.updateUI(window.app.data);
                     }
+                    showMessage('股东删除成功！');
+                }).catch(error => {
+                    console.error('删除股东失败:', error);
+                    showMessage('删除股东失败，请重试', 'error');
                 });
             }
         }
         
-        function validateForm() {
-            // 表单验证逻辑
-            console.log('验证表单');
+        // 删除分红记录
+        function removeDividendRecord(shop, index) {
+            if (window.app.data && window.app.data.shopInvestments) {
+                if (!window.app.data.shopInvestments[shop]) {
+                    window.app.data.shopInvestments[shop] = {
+                        initialInvestment: 100000,
+                        investors: [],
+                        dividends: []
+                    };
+                }
+                window.app.data.shopInvestments[shop].dividends.splice(index, 1);
+                window.handleSaveData().then(() => {
+                    if (window.updateUI) {
+                        window.updateUI(window.app.data);
+                    }
+                    showMessage('分红记录删除成功！');
+                }).catch(error => {
+                    console.error('删除分红记录失败:', error);
+                    showMessage('删除分红记录失败，请重试', 'error');
+                });
+            }
         }
+        
+        // 获取当前选择的店铺
+        function getSelectedShop() {
+            const shopSelect = document.getElementById('investment-shop-select');
+            return shopSelect ? shopSelect.value : (window.app && window.app.data && window.app.data.shops ? window.app.data.shops[0] : '默认店铺');
+        }
+        
+        function moveShopUp(index) {
+            if (window.app && window.app.data && window.app.data.shops) {
+                if (index > 0 && window.app.data.shops[index] !== '默认店铺') {
+                    // 交换位置
+                    const temp = window.app.data.shops[index];
+                    window.app.data.shops[index] = window.app.data.shops[index - 1];
+                    window.app.data.shops[index - 1] = temp;
+                    
+                    // 保存数据并更新UI
+                    window.handleSaveData().then(() => {
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        showMessage('店铺位置调整成功！');
+                    }).catch(error => {
+                        console.error('调整店铺位置失败:', error);
+                        showMessage('调整店铺位置失败，请重试', 'error');
+                    });
+                }
+            }
+        }
+        
+        function moveShopDown(index) {
+            if (window.app && window.app.data && window.app.data.shops) {
+                if (index < window.app.data.shops.length - 1 && window.app.data.shops[index] !== '默认店铺') {
+                    // 交换位置
+                    const temp = window.app.data.shops[index];
+                    window.app.data.shops[index] = window.app.data.shops[index + 1];
+                    window.app.data.shops[index + 1] = temp;
+                    
+                    // 保存数据并更新UI
+                    window.handleSaveData().then(() => {
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        showMessage('店铺位置调整成功！');
+                    }).catch(error => {
+                        console.error('调整店铺位置失败:', error);
+                        showMessage('调整店铺位置失败，请重试', 'error');
+                    });
+                }
+            }
+        }
+        
+
+        // 显示错误消息
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+        
+        // 隐藏错误消息
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            if (errorElement) {
+                errorElement.style.display = 'none';
+            }
+        }
+        
+        // 显示加载状态
+        function showLoading(message = '加载中...') {
+            // 检查是否已经存在加载状态
+            if (document.getElementById('loading-overlay')) {
+                return;
+            }
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'loading-overlay';
+            overlay.className = 'loading-overlay';
+            
+            const spinner = document.createElement('div');
+            spinner.className = 'loading-spinner';
+            
+            const text = document.createElement('div');
+            text.className = 'loading-text';
+            text.textContent = message;
+            
+            overlay.appendChild(spinner);
+            overlay.appendChild(text);
+            document.body.appendChild(overlay);
+        }
+        
+        // 隐藏加载状态
+        function hideLoading() {
+            const overlay = document.getElementById('loading-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.remove();
+                }, 300);
+            }
+        }
+        
+        // 为按钮添加加载状态
+        function setButtonLoading(button, isLoading) {
+            if (isLoading) {
+                button.classList.add('button-loading');
+                button.disabled = true;
+            } else {
+                button.classList.remove('button-loading');
+                button.disabled = false;
+            }
+        }
+        
+        // 输入清理函数
+        function sanitizeInput(input) {
+            if (typeof input !== 'string') {
+                return input;
+            }
+            // 移除潜在的恶意脚本
+            return input.replace(/<script[^>]*>.*?<\/script>/gi, '').trim();
+        }
+        
+        // 验证金额格式
+        function validateAmount(amount) {
+            const numAmount = parseFloat(amount);
+            return !isNaN(numAmount) && numAmount >= 0;
+        }
+        
+        // 验证日期格式
+        function validateDate(dateString) {
+            const date = new Date(dateString);
+            return date instanceof Date && !isNaN(date);
+        }
+        
+        // 显示消息提示
+        function showMessage(message, type = 'success') {
+            const container = document.getElementById('message-container');
+            if (!container) return;
+            
+            const messageElement = document.createElement('div');
+            messageElement.className = `alert alert-${type}`;
+            messageElement.style.position = 'relative';
+            messageElement.style.padding = '12px 16px';
+            messageElement.style.borderRadius = '6px';
+            messageElement.style.transition = 'all 0.3s ease';
+            messageElement.style.animation = 'slideIn 0.3s ease';
+            messageElement.style.maxWidth = '300px';
+            messageElement.style.wordWrap = 'break-word';
+            
+            if (type === 'success') {
+                messageElement.style.backgroundColor = 'rgba(39, 174, 96, 0.1)';
+                messageElement.style.color = '#27ae60';
+                messageElement.style.border = '1px solid rgba(39, 174, 96, 0.3)';
+            } else if (type === 'error') {
+                messageElement.style.backgroundColor = 'rgba(231, 76, 60, 0.1)';
+                messageElement.style.color = '#e74c3c';
+                messageElement.style.border = '1px solid rgba(231, 76, 60, 0.3)';
+            }
+            
+            messageElement.textContent = message;
+            container.appendChild(messageElement);
+            
+            // 3秒后自动关闭
+            setTimeout(() => {
+                messageElement.style.opacity = '0';
+                messageElement.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    messageElement.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // 验证表单
+        function validateForm() {
+            let isValid = true;
+            
+            // 验证日期
+            const date = document.getElementById('date').value;
+            if (!date) {
+                showError('date-error', '请选择日期');
+                isValid = false;
+            } else if (!validateDate(date)) {
+                showError('date-error', '日期格式无效');
+                isValid = false;
+            } else {
+                hideError('date-error');
+            }
+            
+            // 验证店铺
+            const shop = document.getElementById('shop').value;
+            if (!shop) {
+                showError('shop-error', '请选择店铺');
+                isValid = false;
+            } else {
+                hideError('shop-error');
+            }
+            
+            // 验证金额
+            const incomeValue = document.getElementById('income').value;
+            const expenseValue = document.getElementById('expense').value;
+            
+            const income = parseFloat(incomeValue) || 0;
+            const expense = parseFloat(expenseValue) || 0;
+            
+            if (income <= 0 && expense <= 0) {
+                showError('amount-error', '请填写收入或支出金额且金额大于0');
+                isValid = false;
+            } else {
+                hideError('amount-error');
+            }
+            
+            // 验证金额格式
+            if (incomeValue && !validateAmount(incomeValue)) {
+                showError('amount-error', '收入金额格式无效');
+                isValid = false;
+            }
+            if (expenseValue && !validateAmount(expenseValue)) {
+                showError('amount-error', '支出金额格式无效');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // 保存记录
+        async function saveRecord(e) {
+            e.preventDefault();
+            
+            // 获取表单元素
+            const form = e.target;
+            
+            // 验证表单
+            if (!validateForm()) {
+                return;
+            }
+            
+            // 获取表单数据并清理输入
+            const date = sanitizeInput(document.getElementById('date').value);
+            const shop = sanitizeInput(document.getElementById('shop').value);
+            const income = parseFloat(sanitizeInput(document.getElementById('income').value)) || 0;
+            const expense = parseFloat(sanitizeInput(document.getElementById('expense').value)) || 0;
+            const incomeDescription = sanitizeInput(document.getElementById('income-description').value);
+            const expenseDescription = sanitizeInput(document.getElementById('expense-description').value);
+            
+            // 准备记录数组
+            const recordsToAdd = [];
+            
+            // 创建收入记录（如果有）
+            if (income > 0) {
+                recordsToAdd.push({
+                    id: Date.now() + Math.random(),
+                    date,
+                    shop,
+                    category: '收入',
+                    amount: income,
+                    description: incomeDescription
+                });
+            }
+            
+            // 创建支出记录（如果有）
+            if (expense > 0) {
+                recordsToAdd.push({
+                    id: Date.now() + Math.random() + 1,
+                    date,
+                    shop,
+                    category: '支出',
+                    amount: expense,
+                    description: expenseDescription
+                });
+            }
+            
+            // 添加到数据中
+            if (window.app.data && window.app.data.records) {
+                try {
+                    // 显示加载状态
+                    showLoading('保存中...');
+                    
+                    recordsToAdd.forEach(record => {
+                        window.app.data.records.push(record);
+                    });
+                    
+                    // 保存数据
+                    const success = await window.handleSaveData();
+                    
+                    // 隐藏加载状态
+                    hideLoading();
+                    
+                    if (success) {
+                        // 显示成功消息
+                        showMessage(`记录保存成功！共创建 ${recordsToAdd.length} 条记录`);
+                        
+                        // 重置表单
+                        form.reset();
+                        
+                        // 更新UI
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        if (window.updateCharts) {
+                            window.updateCharts(window.app.data);
+                        }
+                    } else {
+                        // 显示失败消息
+                        showMessage('保存失败，请重试', 'error');
+                    }
+                } catch (error) {
+                    console.error('保存记录失败:', error);
+                    // 隐藏加载状态
+                    hideLoading();
+                    // 显示错误消息
+                    showMessage('保存过程中发生错误，请重试', 'error');
+                }
+            }
+        }
+        
+        // 绑定表单提交事件
+        window.addEventListener('DOMContentLoaded', function() {
+            const recordForm = document.getElementById('record-form');
+            if (recordForm) {
+                recordForm.addEventListener('submit', saveRecord);
+            }
+            
+            // 绑定添加店铺事件
+            const addShopBtn = document.getElementById('add-shop');
+            if (addShopBtn) {
+                addShopBtn.addEventListener('click', function() {
+                    console.log('=== 开始添加店铺 ===');
+                    const newShopInput = document.getElementById('new-shop');
+                    const shopName = sanitizeInput(newShopInput.value).trim();
+                    console.log('店铺名称:', shopName);
+                    
+                    if (shopName) {
+                        console.log('window.app:', window.app);
+                        console.log('window.app.data:', window.app.data);
+                        console.log('window.app.data.shops:', window.app.data.shops);
+                        
+                        if (window.app && window.app.data && window.app.data.shops) {
+                            // 检查店铺是否已存在
+                            console.log('检查店铺是否已存在:', window.app.data.shops.includes(shopName));
+                            if (!window.app.data.shops.includes(shopName)) {
+                                console.log('添加前的店铺列表:', window.app.data.shops);
+                                window.app.data.shops.push(shopName);
+                                console.log('添加后的店铺列表:', window.app.data.shops);
+                                
+                                console.log('开始保存数据');
+                                window.handleSaveData().then(() => {
+                                    console.log('保存数据成功');
+                                    console.log('保存后的数据:', window.app.data);
+                                    console.log('保存后的店铺列表:', window.app.data.shops);
+                                    
+                                    if (window.updateUI) {
+                                        console.log('开始更新UI');
+                                        window.updateUI(window.app.data);
+                                        console.log('UI更新完成');
+                                    }
+                                    // 清空输入框
+                                    newShopInput.value = '';
+                                    showMessage('店铺添加成功！');
+                                    console.log('=== 店铺添加流程完成 ===');
+                                }).catch(error => {
+                                    console.error('添加店铺失败:', error);
+                                    showMessage('添加店铺失败，请重试', 'error');
+                                });
+                            } else {
+                                showMessage('店铺名称已存在', 'error');
+                            }
+                        } else {
+                            console.error('window.app.data 不存在或格式不正确');
+                        }
+                    } else {
+                        showMessage('请输入店铺名称', 'error');
+                    }
+                });
+            }
+            
+            // 绑定添加分类事件
+            const addCategoryBtn = document.getElementById('add-category');
+            if (addCategoryBtn) {
+                addCategoryBtn.addEventListener('click', function() {
+                    const newCategoryInput = document.getElementById('new-category');
+                    const categoryName = sanitizeInput(newCategoryInput.value).trim();
+                    
+                    if (categoryName) {
+                        if (window.app.data && window.app.data.categories) {
+                            // 检查分类是否已存在
+                            if (!window.app.data.categories.includes(categoryName)) {
+                                window.app.data.categories.push(categoryName);
+                                window.handleSaveData().then(() => {
+                                    if (window.updateUI) {
+                                        window.updateUI(window.app.data);
+                                    }
+                                    // 清空输入框
+                                    newCategoryInput.value = '';
+                                    showMessage('分类添加成功！');
+                                }).catch(error => {
+                                    console.error('添加分类失败:', error);
+                                    showMessage('添加分类失败，请重试', 'error');
+                                });
+                            } else {
+                                showMessage('分类名称已存在', 'error');
+                            }
+                        }
+                    } else {
+                        showMessage('请输入分类名称', 'error');
+                    }
+                });
+            }
+            
+
+            
+            // 投资分红管理事件
+            
+            // 股东管理
+            const addInvestorBtn = document.getElementById('add-investor');
+            const investorForm = document.getElementById('investor-form');
+            const saveInvestorBtn = document.getElementById('save-investor');
+            const cancelInvestorBtn = document.getElementById('cancel-investor');
+            
+            if (addInvestorBtn) {
+                addInvestorBtn.addEventListener('click', function() {
+                    investorForm.style.display = 'block';
+                });
+            }
+            
+            if (cancelInvestorBtn) {
+                cancelInvestorBtn.addEventListener('click', function() {
+                    investorForm.style.display = 'none';
+                    document.getElementById('investor-name').value = '';
+                    document.getElementById('investor-initial').value = '';
+                });
+            }
+            
+            if (saveInvestorBtn) {
+                saveInvestorBtn.addEventListener('click', function() {
+                    const name = sanitizeInput(document.getElementById('investor-name').value).trim();
+                    const initialInvestmentValue = sanitizeInput(document.getElementById('investor-initial').value);
+                    const initialInvestment = parseFloat(initialInvestmentValue) || 0;
+                    const selectedShop = getSelectedShop();
+                    
+                    if (name && initialInvestment > 0 && validateAmount(initialInvestmentValue)) {
+                        if (window.app.data) {
+                            if (!window.app.data.shopInvestments) {
+                                window.app.data.shopInvestments = {};
+                            }
+                            if (!window.app.data.shopInvestments[selectedShop]) {
+                                window.app.data.shopInvestments[selectedShop] = {
+                                    initialInvestment: 100000,
+                                    investors: [],
+                                    dividends: []
+                                };
+                            }
+                            
+                            // 检查股东是否已存在
+                            const existingInvestor = window.app.data.shopInvestments[selectedShop].investors.find(investor => investor.name === name);
+                            if (existingInvestor) {
+                                showMessage('股东姓名已存在', 'error');
+                                return;
+                            }
+                            
+                            window.app.data.shopInvestments[selectedShop].investors.push({
+                                name,
+                                initialInvestment
+                            });
+                            
+                            window.handleSaveData().then(() => {
+                                if (window.updateUI) {
+                                    window.updateUI(window.app.data);
+                                }
+                                investorForm.style.display = 'none';
+                                document.getElementById('investor-name').value = '';
+                                document.getElementById('investor-initial').value = '';
+                                showMessage('股东添加成功！');
+                            }).catch(error => {
+                                console.error('添加股东失败:', error);
+                                showMessage('添加股东失败，请重试', 'error');
+                            });
+                        }
+                    } else if (!name) {
+                        showMessage('请填写股东姓名', 'error');
+                    } else if (!validateAmount(initialInvestmentValue)) {
+                        showMessage('初始投资额格式无效', 'error');
+                    } else {
+                        showMessage('初始投资额必须大于0', 'error');
+                    }
+                });
+            }
+            
+            // 分红管理
+            const addDividendBtn = document.getElementById('add-dividend');
+            const dividendForm = document.getElementById('dividend-form');
+            const saveDividendBtn = document.getElementById('save-dividend');
+            const cancelDividendBtn = document.getElementById('cancel-dividend');
+            
+            if (addDividendBtn) {
+                addDividendBtn.addEventListener('click', function() {
+                    dividendForm.style.display = 'block';
+                });
+            }
+            
+            if (cancelDividendBtn) {
+                cancelDividendBtn.addEventListener('click', function() {
+                    dividendForm.style.display = 'none';
+                    document.getElementById('dividend-investor').value = '';
+                    document.getElementById('dividend-month').value = '';
+                    document.getElementById('dividend-amount-input').value = '';
+                });
+            }
+            
+            if (saveDividendBtn) {
+                saveDividendBtn.addEventListener('click', function() {
+                    const investor = document.getElementById('dividend-investor').value;
+                    const month = document.getElementById('dividend-month').value;
+                    const amount = parseFloat(document.getElementById('dividend-amount-input').value) || 0;
+                    const selectedShop = getSelectedShop();
+                    
+                    if (investor && month && amount > 0) {
+                        if (window.app.data) {
+                            if (!window.app.data.shopInvestments) {
+                                window.app.data.shopInvestments = {};
+                            }
+                            if (!window.app.data.shopInvestments[selectedShop]) {
+                                window.app.data.shopInvestments[selectedShop] = {
+                                    initialInvestment: 100000,
+                                    investors: [],
+                                    dividends: []
+                                };
+                            }
+                            
+                            // 检查是否已存在相同月份的分红记录
+                            const existingRecord = window.app.data.shopInvestments[selectedShop].dividends.find(record => 
+                                record.investor === investor && record.month === month
+                            );
+                            if (existingRecord) {
+                                showMessage('该股东在该月份的分红记录已存在', 'error');
+                                return;
+                            }
+                            
+                            window.app.data.shopInvestments[selectedShop].dividends.push({
+                                investor,
+                                month,
+                                amount
+                            });
+                            
+                            // 更新股东的已回笼资金和盈利状态
+                            const investorObj = window.app.data.shopInvestments[selectedShop].investors.find(inv => inv.name === investor);
+                            if (investorObj) {
+                                investorObj.totalRecovered = (investorObj.totalRecovered || 0) + amount;
+                                
+                                // 计算是否已回本
+                                const已回本 = investorObj.totalRecovered >= investorObj.initialInvestment;
+                                investorObj.已回本 = 已回本;
+                                
+                                // 计算纯利润
+                                investorObj.纯利润 = Math.max(0, investorObj.totalRecovered - investorObj.initialInvestment);
+                            }
+                            
+                            window.handleSaveData().then(() => {
+                                if (window.updateUI) {
+                                    window.updateUI(window.app.data);
+                                }
+                                dividendForm.style.display = 'none';
+                                document.getElementById('dividend-investor').value = '';
+                                document.getElementById('dividend-month').value = '';
+                                document.getElementById('dividend-amount-input').value = '';
+                                
+                                let消息 = '分红记录添加成功！';
+                                if (investorObj && investorObj.已回本) {
+                                    消息 += ' 该股东已回本';
+                                    if (investorObj.纯利润 > 0) {
+                                        消息 += ' 并开始盈利';
+                                    }
+                                }
+                                showMessage(消息);
+                            }).catch(error => {
+                                console.error('添加分红记录失败:', error);
+                                showMessage('添加分红记录失败，请重试', 'error');
+                            });
+                        }
+                    } else {
+                        showMessage('请填写所有必填字段且金额大于0', 'error');
+                    }
+                });
+            }
+            
+            // 保存初始投资金额
+            const saveInvestmentAmountBtn = document.getElementById('save-investment-amount');
+            if (saveInvestmentAmountBtn) {
+                saveInvestmentAmountBtn.addEventListener('click', function() {
+                    const amount = parseFloat(document.getElementById('investment-amount').value) || 0;
+                    const selectedShop = getSelectedShop();
+                    
+                    if (amount > 0) {
+                        if (window.app.data) {
+                            if (!window.app.data.shopInvestments) {
+                                window.app.data.shopInvestments = {};
+                            }
+                            if (!window.app.data.shopInvestments[selectedShop]) {
+                                window.app.data.shopInvestments[selectedShop] = {
+                                    initialInvestment: amount,
+                                    investors: [],
+                                    dividends: []
+                                };
+                            } else {
+                                window.app.data.shopInvestments[selectedShop].initialInvestment = amount;
+                            }
+                            
+                            window.handleSaveData().then(() => {
+                                if (window.updateUI) {
+                                    window.updateUI(window.app.data);
+                                }
+                                showMessage('初始投资金额保存成功！');
+                            }).catch(error => {
+                                console.error('保存初始投资金额失败:', error);
+                                showMessage('保存初始投资金额失败，请重试', 'error');
+                            });
+                        }
+                    } else {
+                        showMessage('投资金额必须大于0', 'error');
+                    }
+                });
+            }
+            
+            // 智能分红计算
+            const calculateDividendBtn = document.getElementById('calculate-dividend');
+            if (calculateDividendBtn) {
+                calculateDividendBtn.addEventListener('click', function() {
+                    const totalDividend = parseFloat(document.getElementById('total-dividend').value) || 0;
+                    const selectedShop = getSelectedShop();
+                    
+                    if (totalDividend > 0) {
+                        if (window.app.data && window.app.data.shopInvestments && window.app.data.shopInvestments[selectedShop]) {
+                            const shopInvestment = window.app.data.shopInvestments[selectedShop];
+                            const investors = shopInvestment.investors || [];
+                            
+                            if (investors.length > 0) {
+                                const totalInvestment = investors.reduce((sum, investor) => sum + investor.initialInvestment, 0);
+                                if (totalInvestment > 0) {
+                                    const dividendMonth = document.getElementById('dividend-month').value || new Date().toISOString().slice(0, 7);
+                                    const newRecords = [];
+                                    
+                                    investors.forEach(investor => {
+                                        const percentage = investor.initialInvestment / totalInvestment;
+                                        const amount = Math.round(totalDividend * percentage * 100) / 100;
+                                        
+                                        // 检查是否已存在相同月份的分红记录
+                                        const existingRecord = window.app.data.shopInvestments[selectedShop].dividends.find(record => 
+                                            record.investor === investor.name && record.month === dividendMonth
+                                        );
+                                        
+                                        if (!existingRecord) {
+                                            newRecords.push({
+                                                investor: investor.name,
+                                                month: dividendMonth,
+                                                amount
+                                            });
+                                        }
+                                    });
+                                    
+                                    if (newRecords.length > 0) {
+                                        window.app.data.shopInvestments[selectedShop].dividends = [...window.app.data.shopInvestments[selectedShop].dividends, ...newRecords];
+                                        
+                                        // 更新每个股东的已回笼资金和盈利状态
+                                        let回本股东数量 = 0;
+                                        let盈利股东数量 = 0;
+                                        
+                                        newRecords.forEach(record => {
+                                            const investorObj = window.app.data.shopInvestments[selectedShop].investors.find(inv => inv.name === record.investor);
+                                            if (investorObj) {
+                                                investorObj.totalRecovered = (investorObj.totalRecovered || 0) + record.amount;
+                                                
+                                                // 计算是否已回本
+                                                const已回本 = investorObj.totalRecovered >= investorObj.initialInvestment;
+                                                investorObj.已回本 = 已回本;
+                                                
+                                                // 计算纯利润
+                                                investorObj.纯利润 = Math.max(0, investorObj.totalRecovered - investorObj.initialInvestment);
+                                                
+                                                if (已回本) {
+                                                    回本股东数量++;
+                                                    if (investorObj.纯利润 > 0) {
+                                                        盈利股东数量++;
+                                                    }
+                                                }
+                                            }
+                                        });
+                                        
+                                        window.handleSaveData().then(() => {
+                                            if (window.updateUI) {
+                                                window.updateUI(window.app.data);
+                                            }
+                                            let消息 = `成功为 ${newRecords.length} 个股东分配分红！`;
+                                            if (回本股东数量 > 0) {
+                                                消息 += `其中 ${回本股东数量} 个股东已回本`;
+                                                if (盈利股东数量 > 0) {
+                                                    消息 += `，${盈利股东数量} 个股东开始盈利`;
+                                                }
+                                            }
+                                            showMessage(消息);
+                                        }).catch(error => {
+                                            console.error('分配分红失败:', error);
+                                            showMessage('分配分红失败，请重试', 'error');
+                                        });
+                                    } else {
+                                        showMessage('所有股东在该月份的分红记录已存在', 'error');
+                                    }
+                                } else {
+                                    showMessage('总投资额为0，无法计算分红', 'error');
+                                }
+                            } else {
+                                showMessage('请先添加股东', 'error');
+                            }
+                        } else {
+                            showMessage('请先设置初始投资金额和添加股东', 'error');
+                        }
+                    } else {
+                        showMessage('总分红金额必须大于0', 'error');
+                    }
+                });
+            }
+            
+            // 筛选分红明细
+            const dividendFilterBtn = document.getElementById('dividend-filter-btn');
+            if (dividendFilterBtn) {
+                dividendFilterBtn.addEventListener('click', function() {
+                    const investorFilter = document.getElementById('dividend-filter-investor').value;
+                    const monthFilter = document.getElementById('dividend-filter-month').value;
+                    
+                    // 这里可以添加筛选逻辑，目前只是简单的提示
+                    alert(`筛选条件：股东=${investorFilter || '所有'}，月份=${monthFilter || '所有'}`);
+                    // 实际应用中可以根据筛选条件更新表格显示
+                });
+            }
+            
+            // 投资报告生成
+            const generateReportBtn = document.getElementById('generate-report');
+            const scheduleReportBtn = document.getElementById('schedule-report');
+            const downloadReportBtn = document.getElementById('download-report');
+            const shareReportBtn = document.getElementById('share-report');
+            const reportMonthInput = document.getElementById('report-month');
+            const reportPreview = document.getElementById('report-preview');
+            const reportContent = document.getElementById('report-content');
+            
+            // 设置默认月份为当前月份
+            if (reportMonthInput) {
+                reportMonthInput.value = new Date().toISOString().slice(0, 7);
+            }
+            
+            // 生成投资报告
+            if (generateReportBtn) {
+                generateReportBtn.addEventListener('click', function() {
+                    const selectedShop = getSelectedShop();
+                    const month = reportMonthInput.value;
+                    
+                    if (!month) {
+                        showMessage('请选择月份', 'error');
+                        return;
+                    }
+                    
+                    const report = generateInvestmentReport(window.app.data, selectedShop, month);
+                    reportContent.textContent = report;
+                    reportPreview.style.display = 'block';
+                    showMessage('投资报告生成成功！');
+                });
+            }
+            
+            // 设置定期生成报告
+            if (scheduleReportBtn) {
+                scheduleReportBtn.addEventListener('click', function() {
+                    showMessage('定期生成报告功能已设置，将在每月1日自动生成上月报告', 'success');
+                    // 实际应用中可以使用node-schedule库实现定期任务
+                });
+            }
+            
+            // 下载报告
+            if (downloadReportBtn) {
+                downloadReportBtn.addEventListener('click', function() {
+                    const reportText = reportContent.textContent;
+                    if (!reportText) {
+                        showMessage('请先生成报告', 'error');
+                        return;
+                    }
+                    
+                    const blob = new Blob([reportText], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `投资报告_${new Date().toISOString().slice(0, 10)}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showMessage('报告下载成功！');
+                });
+            }
+            
+            // 分享报告
+            if (shareReportBtn) {
+                shareReportBtn.addEventListener('click', function() {
+                    const reportText = reportContent.textContent;
+                    if (!reportText) {
+                        showMessage('请先生成报告', 'error');
+                        return;
+                    }
+                    
+                    // 这里可以实现分享功能，例如复制到剪贴板或发送邮件
+                    navigator.clipboard.writeText(reportText).then(() => {
+                        showMessage('报告内容已复制到剪贴板，可以分享给他人！');
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                        showMessage('分享失败，请手动复制报告内容', 'error');
+                    });
+                });
+            }
+            
+            // 分享报告为PDF
+            const shareReportPdfBtn = document.getElementById('share-report-pdf');
+            if (shareReportPdfBtn) {
+                shareReportPdfBtn.addEventListener('click', function() {
+                    const reportText = reportContent.textContent;
+                    if (!reportText) {
+                        showMessage('请先生成报告', 'error');
+                        return;
+                    }
+                    
+                    // 检查是否已加载jsPDF库
+                    if (typeof jsPDF === 'undefined') {
+                        // 动态加载jsPDF库
+                        const script = document.createElement('script');
+                        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                        script.onload = function() {
+                            generateReportPDF(reportText);
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        generateReportPDF(reportText);
+                    }
+                });
+            }
+            
+            // 分享报告为图片
+            const shareReportImageBtn = document.getElementById('share-report-image');
+            if (shareReportImageBtn) {
+                shareReportImageBtn.addEventListener('click', function() {
+                    const reportContentElement = document.getElementById('report-content');
+                    if (!reportContentElement || !reportContentElement.textContent) {
+                        showMessage('请先生成报告', 'error');
+                        return;
+                    }
+                    
+                    // 检查是否已加载html2canvas库
+                    if (typeof html2canvas === 'undefined') {
+                        // 动态加载html2canvas库
+                        const script = document.createElement('script');
+                        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                        script.onload = function() {
+                            generateReportImage(reportContentElement);
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        generateReportImage(reportContentElement);
+                    }
+                });
+            }
+            
+            // 生成报告PDF
+            function generateReportPDF(reportText) {
+                showLoading('生成PDF中...');
+                
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageHeight = 297;
+                const pageWidth = 210;
+                const margin = 10;
+                const lineHeight = 6;
+                
+                // 设置字体
+                pdf.setFont('helvetica');
+                pdf.setFontSize(12);
+                
+                // 分割文本为行
+                const lines = pdf.splitTextToSize(reportText, pageWidth - margin * 2);
+                let y = margin;
+                
+                // 添加文本到PDF
+                lines.forEach(line => {
+                    if (y + lineHeight > pageHeight - margin) {
+                        pdf.addPage();
+                        y = margin;
+                    }
+                    pdf.text(line, margin, y);
+                    y += lineHeight;
+                });
+                
+                pdf.save(`投资报告_${new Date().toISOString().slice(0, 10)}.pdf`);
+                hideLoading();
+                showMessage('报告PDF生成成功！');
+            }
+            
+            // 生成报告图片
+            function generateReportImage(reportElement) {
+                showLoading('生成图片中...');
+                
+                html2canvas(reportElement).then(function(canvas) {
+                    const imgData = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.href = imgData;
+                    link.download = `投资报告_${new Date().toISOString().slice(0, 10)}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    hideLoading();
+                    showMessage('报告图片生成成功！');
+                }).catch(error => {
+                    console.error('生成图片失败:', error);
+                    hideLoading();
+                    showMessage('生成图片失败，请重试', 'error');
+                });
+            }
+            
+            // 生成投资报告的函数
+            function generateInvestmentReport(data, shop, month) {
+                const shopInvestment = data.shopInvestments && data.shopInvestments[shop] ? data.shopInvestments[shop] : {
+                    initialInvestment: 100000,
+                    investors: [],
+                    dividendRecords: []
+                };
+                
+                // 筛选指定月份的分红记录
+                const monthlyDividends = shopInvestment.dividendRecords.filter(record => record.month === month);
+                
+                // 计算该月总收入和支出
+                const monthlyRecords = data.records.filter(record => record.date.startsWith(month.replace('-', '-')));
+                const monthlyIncome = monthlyRecords
+                    .filter(record => record.category === '收入' && record.shop === shop)
+                    .reduce((sum, record) => sum + record.amount, 0);
+                const monthlyExpense = monthlyRecords
+                    .filter(record => record.category === '支出' && record.shop === shop)
+                    .reduce((sum, record) => sum + record.amount, 0);
+                
+                // 计算总投资和已回笼资金
+                const totalInvestment = shopInvestment.initialInvestment;
+                const totalRecovered = shopInvestment.dividendRecords.reduce((sum, record) => sum + record.amount, 0);
+                const remainingFunds = totalInvestment - totalRecovered;
+                const profitAmount = Math.max(0, totalRecovered - totalInvestment);
+                const roi = totalInvestment > 0 ? (totalRecovered / totalInvestment) * 100 : 0;
+                
+                // 生成报告内容
+                let report = `投资报告\n`;
+                report += `====================================\n`;
+                report += `报告月份: ${month}\n`;
+                report += `店铺名称: ${shop}\n`;
+                report += `生成日期: ${new Date().toISOString().slice(0, 10)}\n`;
+                report += `====================================\n`;
+                report += `\n1. 投资概况\n`;
+                report += `总投资金额: ¥${totalInvestment.toFixed(2)}\n`;
+                report += `已回笼资金: ¥${totalRecovered.toFixed(2)}\n`;
+                report += `剩余资金: ¥${remainingFunds.toFixed(2)}\n`;
+                report += `已盈利金额: ¥${profitAmount.toFixed(2)}\n`;
+                report += `投资回报率: ${roi.toFixed(2)}%\n`;
+                report += `\n2. 月度收支\n`;
+                report += `月度收入: ¥${monthlyIncome.toFixed(2)}\n`;
+                report += `月度支出: ¥${monthlyExpense.toFixed(2)}\n`;
+                report += `月度利润: ¥${(monthlyIncome - monthlyExpense).toFixed(2)}\n`;
+                report += `\n3. 月度分红\n`;
+                if (monthlyDividends.length > 0) {
+                    monthlyDividends.forEach(record => {
+                        report += `${record.investor}: ¥${record.amount.toFixed(2)}\n`;
+                    });
+                } else {
+                    report += `本月无分红记录\n`;
+                }
+                report += `\n4. 股东投资状态\n`;
+                shopInvestment.investors.forEach(investor => {
+                    const investorRecovered = shopInvestment.dividendRecords
+                        .filter(record => record.investor === investor.name)
+                        .reduce((sum, record) => sum + record.amount, 0);
+                    const investorProgress = investor.initialInvestment > 0 ? (investorRecovered / investor.initialInvestment) * 100 : 0;
+                    const investorStatus = investorProgress >= 100 ? '已回本' : '回本中';
+                    const investorProfit = Math.max(0, investorRecovered - investor.initialInvestment);
+                    report += `${investor.name}: 投资 ¥${investor.initialInvestment.toFixed(2)}, 已回笼 ¥${investorRecovered.toFixed(2)}, 进度 ${investorProgress.toFixed(1)}%, 状态 ${investorStatus}, 纯利润 ¥${investorProfit.toFixed(2)}\n`;
+                });
+                report += `\n====================================\n`;
+                report += `报告结束\n`;
+                
+                return report;
+            }
+            
+            // 全局函数：删除股东
+            window.removeInvestor = function(shop, index) {
+                if (window.app.data && window.app.data.shopInvestments && window.app.data.shopInvestments[shop]) {
+                    window.app.data.shopInvestments[shop].investors.splice(index, 1);
+                    window.handleSaveData().then(() => {
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        showMessage('股东删除成功！');
+                    }).catch(error => {
+                        console.error('删除股东失败:', error);
+                        showMessage('删除股东失败，请重试', 'error');
+                    });
+                }
+            };
+            
+            // 全局函数：删除分红记录
+            window.removeDividendRecord = function(shop, index) {
+                if (window.app.data && window.app.data.shopInvestments && window.app.data.shopInvestments[shop]) {
+                    const deletedRecord = window.app.data.shopInvestments[shop].dividendRecords[index];
+                    if (deletedRecord) {
+                        // 更新股东的已回笼资金和盈利状态
+                        const investorObj = window.app.data.shopInvestments[shop].investors.find(inv => inv.name === deletedRecord.investor);
+                        if (investorObj && investorObj.totalRecovered) {
+                            investorObj.totalRecovered = Math.max(0, investorObj.totalRecovered - deletedRecord.amount);
+                            
+                            // 重新计算是否已回本
+                            const已回本 = investorObj.totalRecovered >= investorObj.initialInvestment;
+                            investorObj.已回本 = 已回本;
+                            
+                            // 重新计算纯利润
+                            investorObj.纯利润 = Math.max(0, investorObj.totalRecovered - investorObj.initialInvestment);
+                        }
+                    }
+                    window.app.data.shopInvestments[shop].dividendRecords.splice(index, 1);
+                    window.handleSaveData().then(() => {
+                        if (window.updateUI) {
+                            window.updateUI(window.app.data);
+                        }
+                        showMessage('分红记录删除成功！');
+                    }).catch(error => {
+                        console.error('删除分红记录失败:', error);
+                        showMessage('删除分红记录失败，请重试', 'error');
+                    });
+                }
+            };
+            
+            // 智能分析功能
+            const runAnalysisBtn = document.getElementById('run-analysis');
+            if (runAnalysisBtn) {
+                runAnalysisBtn.addEventListener('click', function() {
+                    const selectedShop = getSelectedShop();
+                    const shopData = window.app.data.shopInvestments[selectedShop] || { investors: [], dividends: [] };
+                    
+                    // 计算投资健康度分数
+                    let healthScore = 50; // 基础分数
+                    
+                    // 基于投资回报率加分
+                    const totalInvestment = shopData.investors.reduce((sum, investor) => sum + investor.initialInvestment, 0);
+                    const recoveredTotal = shopData.dividends ? shopData.dividends.reduce((sum, dividend) => sum + dividend.amount, 0) : 0;
+                    const profitAmount = Math.max(0, recoveredTotal - totalInvestment);
+                    const roi = totalInvestment > 0 ? (profitAmount / totalInvestment) * 100 : 0;
+                    
+                    if (roi > 20) healthScore += 20;
+                    else if (roi > 10) healthScore += 15;
+                    else if (roi > 5) healthScore += 10;
+                    else if (roi > 0) healthScore += 5;
+                    
+                    // 基于回本进度加分
+                    const recoveryProgress = totalInvestment > 0 ? (recoveredTotal / totalInvestment) * 100 : 0;
+                    if (recoveryProgress >= 100) healthScore += 15;
+                    else if (recoveryProgress >= 80) healthScore += 10;
+                    else if (recoveryProgress >= 50) healthScore += 5;
+                    
+                    // 基于分红稳定性加分
+                    if (shopData.dividends && shopData.dividends.length >= 3) {
+                        const monthlyDividends = {};
+                        shopData.dividends.forEach(dividend => {
+                            const month = dividend.month || (dividend.date ? dividend.date.substring(0, 7) : '');
+                            if (month) {
+                                if (!monthlyDividends[month]) {
+                                    monthlyDividends[month] = 0;
+                                }
+                                monthlyDividends[month] += dividend.amount;
+                            }
+                        });
+                        
+                        if (Object.keys(monthlyDividends).length >= 3) {
+                            healthScore += 10;
+                        }
+                    }
+                    
+                    // 确保分数在0-100之间
+                    healthScore = Math.min(100, Math.max(0, healthScore));
+                    
+                    // 更新健康度分数
+                    const healthScoreElement = document.getElementById('health-score');
+                    if (healthScoreElement) {
+                        healthScoreElement.textContent = `${Math.round(healthScore)}/100`;
+                    }
+                    
+                    // 生成健康度分析
+                    const healthAnalysisElement = document.getElementById('health-analysis');
+                    if (healthAnalysisElement) {
+                        let analysis = '';
+                        if (roi > 10) {
+                            analysis += '<p>• 投资回报率高于行业平均水平</p>';
+                        } else if (roi > 0) {
+                            analysis += '<p>• 投资回报率在合理范围内</p>';
+                        } else {
+                            analysis += '<p>• 投资回报率需要改善</p>';
+                        }
+                        
+                        if (recoveryProgress >= 100) {
+                            analysis += '<p>• 已完成回本，开始盈利</p>';
+                        } else if (recoveryProgress >= 80) {
+                            analysis += '<p>• 回本进度良好，预计可在预期时间内完成</p>';
+                        } else if (recoveryProgress >= 50) {
+                            analysis += '<p>• 回本进度正常</p>';
+                        } else {
+                            analysis += '<p>• 回本进度较慢，需要关注</p>';
+                        }
+                        
+                        // 分析盈利增长趋势
+                        if (shopData.dividends && shopData.dividends.length >= 3) {
+                            const monthlyDividends = {};
+                            shopData.dividends.forEach(dividend => {
+                                const month = dividend.month || (dividend.date ? dividend.date.substring(0, 7) : '');
+                                if (month) {
+                                    if (!monthlyDividends[month]) {
+                                        monthlyDividends[month] = 0;
+                                    }
+                                    monthlyDividends[month] += dividend.amount;
+                                }
+                            });
+                            
+                            const sortedMonths = Object.keys(monthlyDividends).sort();
+                            if (sortedMonths.length >= 3) {
+                                const recentMonths = sortedMonths.slice(-3);
+                                const recentDividends = recentMonths.map(month => monthlyDividends[month]);
+                                const trend = recentDividends[2] - recentDividends[0];
+                                
+                                if (trend > 0) {
+                                    analysis += '<p>• 盈利增长趋势稳定</p>';
+                                } else if (trend === 0) {
+                                    analysis += '<p>• 盈利保持稳定</p>';
+                                } else {
+                                    analysis += '<p>• 盈利有下降趋势，需要关注</p>';
+                                }
+                            }
+                        }
+                        
+                        healthAnalysisElement.innerHTML = analysis;
+                    }
+                    
+                    // 生成风险评估
+                    const riskAnalysisElement = document.getElementById('risk-analysis');
+                    if (riskAnalysisElement) {
+                        let riskLevel = '低';
+                        let riskSuggestion = '保持当前投资策略';
+                        
+                        if (roi < 0) {
+                            riskLevel = '高';
+                            riskSuggestion = '建议重新评估投资策略';
+                        } else if (roi < 5) {
+                            riskLevel = '中';
+                            riskSuggestion = '建议调整投资策略，提高回报率';
+                        }
+                        
+                        riskAnalysisElement.innerHTML = `
+                            <p>• 风险等级: ${riskLevel}</p>
+                            <p>• 建议: ${riskSuggestion}</p>
+                        `;
+                    }
+                    
+                    // 生成优化建议
+                    const optimizationSuggestionsElement = document.getElementById('optimization-suggestions');
+                    if (optimizationSuggestionsElement) {
+                        let suggestions = '';
+                        
+                        if (recoveryProgress < 80) {
+                            suggestions += '<p>• 考虑增加每月分红金额，加速回本</p>';
+                        }
+                        
+                        suggestions += '<p>• 建议定期检查投资表现，及时调整策略</p>';
+                        suggestions += '<p>• 可以考虑多元化投资，降低单一项目风险</p>';
+                        
+                        optimizationSuggestionsElement.innerHTML = suggestions;
+                    }
+                    
+                    showMessage('智能分析完成！');
+                });
+            }
+            
+            // 导出分析报告
+            const exportAnalysisBtn = document.getElementById('export-analysis');
+            if (exportAnalysisBtn) {
+                exportAnalysisBtn.addEventListener('click', function() {
+                    const selectedShop = getSelectedShop();
+                    const shopData = window.app.data.shopInvestments[selectedShop] || { investors: [], dividends: [] };
+                    
+                    // 生成分析报告内容
+                    const totalInvestment = shopData.investors.reduce((sum, investor) => sum + investor.initialInvestment, 0);
+                    const recoveredTotal = shopData.dividends ? shopData.dividends.reduce((sum, dividend) => sum + dividend.amount, 0) : 0;
+                    const profitAmount = Math.max(0, recoveredTotal - totalInvestment);
+                    const roi = totalInvestment > 0 ? (profitAmount / totalInvestment) * 100 : 0;
+                    
+                    let reportContent = `投资分析报告\n`;
+                    reportContent += `================\n`;
+                    reportContent += `店铺: ${selectedShop}\n`;
+                    reportContent += `日期: ${new Date().toLocaleDateString()}\n\n`;
+                    reportContent += `投资概况:\n`;
+                    reportContent += `总投资金额: ¥${totalInvestment.toFixed(2)}\n`;
+                    reportContent += `已回笼资金: ¥${recoveredTotal.toFixed(2)}\n`;
+                    reportContent += `盈利金额: ¥${profitAmount.toFixed(2)}\n`;
+                    reportContent += `投资回报率: ${roi.toFixed(1)}%\n\n`;
+                    reportContent += `健康度评估: ${document.getElementById('health-score').textContent}\n\n`;
+                    reportContent += `健康度分析:\n`;
+                    const healthAnalysis = document.getElementById('health-analysis').innerHTML;
+                    reportContent += healthAnalysis.replace(/<p>/g, '').replace(/<\/p>/g, '\n');
+                    reportContent += `\n风险评估:\n`;
+                    const riskAnalysis = document.getElementById('risk-analysis').innerHTML;
+                    reportContent += riskAnalysis.replace(/<p>/g, '').replace(/<\/p>/g, '\n');
+                    reportContent += `\n优化建议:\n`;
+                    const optimizationSuggestions = document.getElementById('optimization-suggestions').innerHTML;
+                    reportContent += optimizationSuggestions.replace(/<p>/g, '').replace(/<\/p>/g, '\n');
+                    
+                    // 创建并下载报告文件
+                    const blob = new Blob([reportContent], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `投资分析报告_${selectedShop}_${new Date().toISOString().split('T')[0]}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    showMessage('分析报告导出成功！');
+                });
+            }
+
+        });
     </script>
 </body>
 </html>

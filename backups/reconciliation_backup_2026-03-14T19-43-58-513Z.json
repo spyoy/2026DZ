@@ -1,0 +1,127 @@
+{
+  "records": [
+    {
+      "id": 1773339903188,
+      "date": "2026-03-05",
+      "shop": "1",
+      "category": "收入",
+      "amount": 3000,
+      "description": "店铺1收入"
+    },
+    {
+      "id": 1773339903189,
+      "date": "2026-03-08",
+      "shop": "1",
+      "category": "支出",
+      "amount": 800,
+      "description": "店铺1支出"
+    },
+    {
+      "id": 1773516043200.6133,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "收入",
+      "amount": 5550,
+      "description": ""
+    },
+    {
+      "id": 1773516043201.3325,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "支出",
+      "amount": 3250,
+      "description": ""
+    },
+    {
+      "id": 1773517037813.7473,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "收入",
+      "amount": 43432,
+      "description": ""
+    },
+    {
+      "id": 1773517037814.84,
+      "date": "2026-03-12",
+      "shop": "1",
+      "category": "支出",
+      "amount": 42342,
+      "description": ""
+    },
+    {
+      "id": 1773517169589.3738,
+      "date": "2026-03-05",
+      "shop": "默认店铺",
+      "category": "收入",
+      "amount": 23131,
+      "description": ""
+    },
+    {
+      "id": 1773517169590.656,
+      "date": "2026-03-05",
+      "shop": "默认店铺",
+      "category": "支出",
+      "amount": 3231,
+      "description": ""
+    }
+  ],
+  "categories": [
+    "收入",
+    "支出"
+  ],
+  "shops": [
+    "1",
+    "默认店铺",
+    "长度"
+  ],
+  "shopInvestments": {
+    "1": {
+      "initialInvestment": 1000000,
+      "investors": [
+        {
+          "name": "都是",
+          "initialInvestment": 10000,
+          "totalRecovered": 556.88
+        },
+        {
+          "name": "粉丝",
+          "initialInvestment": 70000
+        }
+      ],
+      "dividendRecords": [
+        {
+          "investor": "都是",
+          "month": "2026-03",
+          "amount": 556.88
+        },
+        {
+          "investor": "粉丝",
+          "month": "2026-03",
+          "amount": 3898.13
+        }
+      ]
+    },
+    "默认店铺": {
+      "initialInvestment": 1000000,
+      "investors": [
+        {
+          "name": "121",
+          "initialInvestment": 321313
+        },
+        {
+          "name": "2313",
+          "initialInvestment": 31313
+        },
+        {
+          "name": "1313",
+          "initialInvestment": 3131313
+        },
+        {
+          "name": "2131",
+          "initialInvestment": 41241
+        }
+      ],
+      "dividendRecords": []
+    }
+  }
+}

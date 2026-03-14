@@ -44,7 +44,7 @@ describe('data.js', () => {
         records: [],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       });
     });
 
@@ -57,7 +57,7 @@ describe('data.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出', '投资'],
         shops: ['店铺1', '店铺2'],
-        budgets: [{ category: '支出', amount: 500 }]
+        shopInvestments: {}
       };
       localStorage.setItem('reconciliation_data', JSON.stringify(testData));
       
@@ -70,7 +70,7 @@ describe('data.js', () => {
       // 模拟electronAPI返回不完整的数据
       const incompleteData = {
         records: [{ id: 1, amount: 100 }]
-        // 缺少categories, shops, budgets
+        // 缺少categories, shops, shopInvestments
       };
       electronAPIMock.readData.mockResolvedValue(incompleteData);
       
@@ -80,7 +80,7 @@ describe('data.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       });
     });
 
@@ -94,7 +94,7 @@ describe('data.js', () => {
         records: [],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       });
     });
   });
@@ -105,7 +105,7 @@ describe('data.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       };
       
       // 模拟electronAPI.saveData返回true
@@ -125,7 +125,7 @@ describe('data.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       };
       
       const result = await saveData(testData);
@@ -139,7 +139,7 @@ describe('data.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       };
       
       // 模拟electronAPI.saveData抛出错误

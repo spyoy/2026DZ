@@ -1,45 +1,87 @@
 {
-  "records": [
-    {
-      "id": 1773339698333,
-      "date": "2026-03-12",
-      "shop": "默认店铺",
-      "category": "支出",
-      "amount": 11,
-      "description": ""
-    },
-    {
-      "id": 1773339722113,
-      "date": "2026-03-12",
-      "shop": "默认店铺",
-      "category": "支出",
-      "amount": 11,
-      "description": "测试"
-    },
-    {
-      "id": 1773339903186,
-      "date": "2025-12-01",
-      "shop": "默认店铺",
-      "category": "支出",
-      "amount": 1000,
-      "description": ""
-    }
-  ],
+  "records": [],
   "categories": [
     "收入",
     "支出"
   ],
   "shops": [
-    "1",
+    "新村",
     "默认店铺"
   ],
-  "budgets": [
-    {
-      "id": 1773339836906,
-      "shop": "默认店铺",
-      "amount": 100000,
-      "period": "year",
-      "startDate": "2026-03-01"
+  "shopInvestments": {
+    "1": {
+      "initialInvestment": 1000000,
+      "investors": [
+        {
+          "name": "都是",
+          "initialInvestment": 10000,
+          "totalRecovered": 556.88
+        },
+        {
+          "name": "粉丝",
+          "initialInvestment": 70000
+        }
+      ],
+      "dividendRecords": [
+        {
+          "investor": "都是",
+          "month": "2026-03",
+          "amount": 556.88
+        },
+        {
+          "investor": "粉丝",
+          "month": "2026-03",
+          "amount": 3898.13
+        }
+      ]
+    },
+    "默认店铺": {
+      "initialInvestment": 1000000,
+      "investors": [
+        {
+          "name": "121",
+          "initialInvestment": 321313
+        },
+        {
+          "name": "2313",
+          "initialInvestment": 31313
+        },
+        {
+          "name": "1313",
+          "initialInvestment": 3131313
+        },
+        {
+          "name": "2131",
+          "initialInvestment": 41241
+        }
+      ],
+      "dividendRecords": []
+    },
+    "新村": {
+      "initialInvestment": 700000,
+      "investors": [
+        {
+          "name": "测试",
+          "initialInvestment": 70000
+        },
+        {
+          "name": "测试1",
+          "initialInvestment": 70000
+        },
+        {
+          "name": "测试123",
+          "initialInvestment": 140000
+        },
+        {
+          "name": "测试3",
+          "initialInvestment": 140000
+        },
+        {
+          "name": "测试2",
+          "initialInvestment": 280000
+        }
+      ],
+      "dividends": []
     }
-  ]
+  }
 }

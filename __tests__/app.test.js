@@ -33,7 +33,7 @@ describe('app.js', () => {
         records: [{ id: 1, amount: 100 }],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       };
       getData.mockResolvedValue(testData);
       
@@ -51,7 +51,7 @@ describe('app.js', () => {
         records: [],
         categories: ['收入', '支出'],
         shops: ['默认店铺'],
-        budgets: []
+        shopInvestments: {}
       });
       
       // 验证第二次调用使用实际数据

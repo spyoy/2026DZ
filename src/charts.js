@@ -2,6 +2,10 @@
 
 // 图表实例池
 const chartInstances = {};
+// 图表配置缓存
+const chartConfigs = {};
+// 交集观察器实例
+const intersectionObservers = {};
 
 // 获取当前主题的图表颜色
 function getChartColors() {
@@ -19,9 +23,6 @@ function getChartColors() {
 
 // 获取或创建图表实例
 function getChartInstance(canvasId, config) {
-    if (chartInstances[canvasId]) {
-        chartInstances[canvasId].destroy();
-    }
     const ctx = document.getElementById(canvasId);
     if (!ctx) {
         return null;
@@ -30,37 +31,87 @@ function getChartInstance(canvasId, config) {
     if (!canvasContext) {
         return null;
     }
+    
+    // 如果图表实例已存在，更新配置而不是销毁重建
+    if (chartInstances[canvasId]) {
+        try {
+            chartInstances[canvasId].data = config.data;
+            chartInstances[canvasId].options = config.options;
+            chartInstances[canvasId].update('none'); // 使用'none'动画模式提高性能
+            return chartInstances[canvasId];
+        } catch (error) {
+            // 如果更新失败，销毁并重新创建
+            chartInstances[canvasId].destroy();
+        }
+    }
+    
+    // 创建新的图表实例
     chartInstances[canvasId] = new Chart(canvasContext, config);
     return chartInstances[canvasId];
 }
 
 // 懒加载图表
 function lazyLoadChart(canvasId, config) {
+    // 缓存配置
+    chartConfigs[canvasId] = config;
+    
+    // 如果已经有观察器，先清理
+    if (intersectionObservers[canvasId]) {
+        intersectionObservers[canvasId].disconnect();
+    }
+    
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 getChartInstance(canvasId, config);
+                // 只观察一次
                 observer.unobserve(entry.target);
+                delete intersectionObservers[canvasId];
             }
         });
+    }, {
+        threshold: 0.1 // 当元素10%可见时触发
     });
+    
     const canvas = document.getElementById(canvasId);
     if (canvas) {
         observer.observe(canvas);
+        intersectionObservers[canvasId] = observer;
     }
 }
 
 // 更新所有图表
 function updateCharts(data) {
-    updateCategoryChart(data);
-    updateTrendChart(data);
-    updateForecastChart(data);
-    updateShopChart(data);
-    updateTrendComparisonChart(data);
-    updateShopComparisonCharts(data);
-    updateRadarChart(data);
-    updateHeatmapChart(data);
-    generateInsights(data);
+    // 批量更新图表，避免频繁DOM操作
+    requestAnimationFrame(() => {
+        updateCategoryChart(data);
+        updateTrendChart(data);
+        updateForecastChart(data);
+        updateShopChart(data);
+        updateTrendComparisonChart(data);
+        updateShopComparisonCharts(data);
+        updateRadarChart(data);
+        updateHeatmapChart(data);
+        updateInvestmentChart(data);
+        updateDividendChart(data);
+        generateInsights(data);
+    });
+}
+
+// 清理图表实例
+function cleanupCharts() {
+    Object.values(chartInstances).forEach(chart => {
+        try {
+            chart.destroy();
+        } catch (error) {
+            console.error('Error destroying chart:', error);
+        }
+    });
+    Object.values(intersectionObservers).forEach(observer => {
+        observer.disconnect();
+    });
+    Object.keys(chartInstances).forEach(key => delete chartInstances[key]);
+    Object.keys(intersectionObservers).forEach(key => delete intersectionObservers[key]);
 }
 
 // 更新分类图表
@@ -706,11 +757,170 @@ function generateInsights(data) {
     console.log('Generating insights');
 }
 
+// 更新投资图表
+function updateInvestmentChart(data) {
+    const ctx = document.getElementById('investment-chart');
+    if (!ctx) return;
+    
+    const colors = getChartColors();
+    
+    // 获取当前选中的店铺
+    const investmentShopSelectElement = document.getElementById('investment-shop-select');
+    const selectedShop = investmentShopSelectElement ? investmentShopSelectElement.value : (data.shops[0] || '');
+    
+    // 检查是否有店铺投资数据
+    if (!data.shopInvestments || !data.shopInvestments[selectedShop] || !data.shopInvestments[selectedShop].investors || data.shopInvestments[selectedShop].investors.length === 0) {
+        return;
+    }
+    
+    const investors = data.shopInvestments[selectedShop].investors;
+    const labels = investors.map(investor => investor.name);
+    const values = investors.map(investor => investor.initialInvestment);
+    
+    // 生成不同的颜色
+    const backgroundColors = [
+        'rgba(75, 192, 192, 0.6)',
+        'rgba(255, 99, 132, 0.6)',
+        'rgba(54, 162, 235, 0.6)',
+        'rgba(255, 206, 86, 0.6)',
+        'rgba(153, 102, 255, 0.6)',
+        'rgba(255, 159, 64, 0.6)'
+    ];
+    
+    const borderColors = [
+        'rgba(75, 192, 192, 1)',
+        'rgba(255, 99, 132, 1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(153, 102, 255, 1)',
+        'rgba(255, 159, 64, 1)'
+    ];
+    
+    const config = {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: backgroundColors.slice(0, labels.length),
+                borderColor: borderColors.slice(0, labels.length),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            title: {
+                display: true,
+                text: '股东投资占比',
+                color: colors.text
+            },
+            legend: {
+                labels: {
+                    color: colors.text
+                }
+            },
+            tooltips: {
+                callbacks: {
+                    label: function(context) {
+                        const label = context.label || '';
+                        const value = context.raw || 0;
+                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                        const percentage = Math.round((value / total) * 100);
+                        return `${label}: ¥${value.toFixed(2)} (${percentage}%)`;
+                    }
+                }
+            }
+        }
+    };
+    
+    lazyLoadChart('investment-chart', config);
+}
+
+// 更新分红图表
+function updateDividendChart(data) {
+    const ctx = document.getElementById('dividend-chart');
+    if (!ctx) return;
+    
+    const colors = getChartColors();
+    
+    // 获取当前选中的店铺
+    const investmentShopSelectElement = document.getElementById('investment-shop-select');
+    const selectedShop = investmentShopSelectElement ? investmentShopSelectElement.value : (data.shops[0] || '');
+    
+    // 检查是否有店铺投资数据
+    if (!data.shopInvestments || !data.shopInvestments[selectedShop] || !data.shopInvestments[selectedShop].dividends || data.shopInvestments[selectedShop].dividends.length === 0) {
+        return;
+    }
+    
+    const dividends = data.shopInvestments[selectedShop].dividends;
+    // 按日期排序
+    dividends.sort((a, b) => new Date(a.date || a.month) - new Date(b.date || b.month));
+    
+    const labels = dividends.map(dividend => dividend.date || dividend.month);
+    const values = dividends.map(dividend => dividend.amount);
+    
+    const config = {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: '分红金额',
+                data: values,
+                borderColor: 'rgba(75, 192, 192, 1)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            title: {
+                display: true,
+                text: '分红历史趋势',
+                color: colors.text
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '¥' + value;
+                        },
+                        color: colors.text
+                    },
+                    grid: {
+                        color: colors.grid
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: colors.text
+                    },
+                    grid: {
+                        color: colors.grid
+                    }
+                }
+            },
+            legend: {
+                labels: {
+                    color: colors.text
+                }
+            }
+        }
+    };
+    
+    lazyLoadChart('dividend-chart', config);
+}
+
 // 导出到全局对象
 if (typeof window !== 'undefined') {
     window.charts = window.charts || {};
     window.charts.updateCharts = updateCharts;
+    window.charts.lazyLoadChart = lazyLoadChart;
+    window.charts.getChartColors = getChartColors;
+    window.charts.getChartInstance = getChartInstance;
 }
 
-// 导出函数
-module.exports = { updateCharts };
+// 仅在 Node.js 环境中导出
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { updateCharts };
+}
