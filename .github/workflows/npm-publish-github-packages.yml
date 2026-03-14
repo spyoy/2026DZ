@@ -1,0 +1,36 @@
+# 该工作流将在创建发布时使用 node 运行测试，然后将软件包发布到 GitHub Packages
+# 更多信息请参见：https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages
+
+名称：Node.js 包: Node.js Package
+
+在：:
+  发布::
+    类型：[创建]: [created]
+
+工作::
+  构建::
+    运行于: ubuntu-latest: ubuntu-latest
+    步骤：:
+      - 使用：actions/checkout@v4uses: actions/checkout@v4
+      - 使用: actions/setup-node@v4uses: actions/setup-node@v4
+        与：:
+          节点版本：20: 20
+      - 运行: npm cirun: npm ci
+      - 运行: npm testrun: npm test
+
+  发布GPR::
+    需求：构建: build
+    运行于: ubuntu-latest: ubuntu-latest
+    权限：:
+      内容：阅读: read
+      软件包：编写: write
+    步骤：:
+      - 使用：actions/checkout@v4uses: actions/checkout@v4
+      - 使用: actions/setup-node@v4uses: actions/setup-node@v4
+        与：:
+          节点版本：20: 20
+          注册网址: https://npm.pkg.github.com/: https://npm.pkg.github.com/
+      - 运行: npm cirun: npm ci
+      - 运行: npm publishrun: npm publish
+        环境::
+          NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}: ${{secrets.GITHUB_TOKEN}}

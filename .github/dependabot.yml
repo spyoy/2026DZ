@@ -1,0 +1,11 @@
+# 要开始使用 Dependabot 版本更新，您需要指定哪些
+# 更新软件包生态系统的包清单的位置。
+# 请参阅文档以了解所有配置选项：
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+版本：2
+更新:
+  - 软件包生态系统: "" # 参见文档以了解可能的值
+    目录："/" # 包清单的位置
+    日程安排:
+      间隔： "每周"
